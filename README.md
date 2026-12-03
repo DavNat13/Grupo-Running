@@ -30,7 +30,7 @@ Fase 0: base del repositorio. Ver [docs/06-fases.md](docs/06-fases.md).
 
 ## Puesta en marcha
 
-Requiere Node.js 20.9 o superior.
+Requiere Node.js `^20.9.0 || >=21.1.0`.
 
 ```bash
 npm ci
@@ -44,4 +44,17 @@ npm run build
 npm start
 ```
 
-Lint, pruebas y CI se configuran en las tareas F0-02, F0-03 y F0-05 de la fase 0.
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor local. |
+| `npm run lint` | ESLint y verificación de formato con Prettier. |
+| `npm run format` | Escribe el formato con Prettier. |
+| `npm run typecheck` | Genera los tipos de Next con `next typegen` y revisa con `tsc --noEmit`. |
+| `npm run build` | Compila la versión de producción. |
+| `npm start` | Sirve la versión compilada. |
+
+El chequeo de tipos usa TypeScript 7.0.2, instalado como `typescript7`. El paquete `typescript` apunta a la API 6.0 (`@typescript/typescript6`) porque ESLint todavía la necesita y porque `next build` resuelve esa API y su compilador; como además trae su propio `tsc`, `npm run typecheck` invoca el binario de `typescript7` de forma explícita. El motivo está en [docs/09-bitacora.md](docs/09-bitacora.md).
+
+Prettier revisa solo código y configuración. La documentación (`*.md`), los generados (`.next/`, `next-env.d.ts`, `*.tsbuildinfo`), el lockfile y `opencode.json` quedan fuera según `.prettierignore`; el motivo está en [docs/09-bitacora.md](docs/09-bitacora.md). Las pruebas y la CI se configuran en las tareas F0-03 y F0-05 de la fase 0.

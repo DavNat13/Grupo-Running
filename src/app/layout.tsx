@@ -7,11 +7,7 @@ export const metadata: Metadata = {
     "Calendario de carreras de Puerto Montt y alrededores, con votación de asistencia.",
 };
 
-export default function DisposicionRaiz({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function DisposicionRaiz({ children }: { children: ReactNode }) {
   return (
     <html lang="es-CL">
       <body>{children}</body>
