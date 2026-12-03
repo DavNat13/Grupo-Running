@@ -4,6 +4,8 @@ Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisió
 
 ## 2026-12-02
 
+- **Permisos de OpenCode (F0-00):** OpenCode tiene permisos totales sobre bash, edición, búsqueda web y carpetas externas, incluidos push, PR y merge. Decisión de David. Motivo: que OpenCode trabaje sin pedir permiso en cada paso. Se reemplazó la lista de comandos permitidos y prohibidos por `"bash": "allow"`, porque la regla `git push*` bloqueaba también las ramas `feat/*`.
+- **Riesgo aceptado:** los comandos destructivos (borrar, instalar software, push a main) ya no tienen barrera en la configuración. David asume la responsabilidad de revisar lo que se fusione.
 - **Repositorio:** https://github.com/DavNat13/Grupo-Running.
 - **Stack:** Next.js con TypeScript estricto, Supabase, Tailwind, zod, Vitest, Playwright, bot en GitHub Actions y despliegue en Vercel. Motivo: persistencia real, seguridad del servidor y soporte de TypeScript. Ver [02-stack.md](02-stack.md).
 - **Acceso:** solo nombre de usuario, sin contraseña. Motivo: decisión del grupo. Riesgo aceptado y documentado en [05-seguridad.md](05-seguridad.md).

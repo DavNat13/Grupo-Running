@@ -1,6 +1,6 @@
 # Grupo Running
 
-Página para que 5 amigos de Puerto Montt vean las carreras de la ciudad y alrededores en un calendario y voten a cuáles asisten.
+Calendario de carreras de Puerto Montt y alrededores, con votación de asistencia.
 
 Repositorio: https://github.com/DavNat13/Grupo-Running
 
