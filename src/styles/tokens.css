@@ -1,0 +1,131 @@
+/* Tokens de diseño de Grupo Running.
+   Única fuente de color, espacio, radio, sombra y tipografía. */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Colores */
+  --gr-fondo: #f6f7f5;
+  --gr-superficie: #ffffff;
+  --gr-superficie-alt: #eef1ee;
+  --gr-texto: #171b19;
+  --gr-texto-suave: #58605c;
+  --gr-borde: #dfe3df;
+  --gr-borde-fuerte: #c4cbc6;
+  --gr-primario: #1b6b45;
+  --gr-primario-texto: #ffffff;
+  --gr-primario-suave: #e2f0e7;
+  --gr-voy: #1c7a49;
+  --gr-voy-fondo: #e2f0e7;
+  --gr-no-voy: #b3261e;
+  --gr-no-voy-fondo: #fbe7e5;
+  --gr-tal-vez: #8a5a00;
+  --gr-tal-vez-fondo: #fdf1d8;
+  --gr-sin-votar: #5d6661;
+  --gr-sin-votar-fondo: #eceeec;
+  --gr-foco: #1b6b45;
+  --gr-peligro: #b3261e;
+  --gr-exito: #1c7a49;
+
+  /* Espacio */
+  --gr-espacio-base: 4px;
+  --gr-espacio-1: 4px;
+  --gr-espacio-2: 8px;
+  --gr-espacio-3: 12px;
+  --gr-espacio-4: 16px;
+  --gr-espacio-6: 24px;
+
+  /* Radio */
+  --gr-radio-control: 6px;
+  --gr-radio-bloque: 10px;
+  --gr-radio-tarjeta: 14px;
+  --gr-radio-pastilla: 9999px;
+
+  /* Sombra */
+  --gr-sombra-suave:
+    0 1px 2px rgb(16 24 20 / 0.06), 0 2px 8px rgb(16 24 20 / 0.08);
+  --gr-sombra-media:
+    0 4px 12px rgb(16 24 20 / 0.1), 0 12px 28px rgb(16 24 20 / 0.12);
+
+  /* Tipografía */
+  --gr-fuente-sistema:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --gr-texto-12: 12px;
+  --gr-texto-14: 14px;
+  --gr-texto-15: 15px;
+  --gr-texto-16: 16px;
+  --gr-texto-17: 17px;
+  --gr-texto-20: 20px;
+  --gr-texto-28: 28px;
+  --gr-peso-titulo: 700;
+  --gr-peso-subtitulo: 650;
+  --gr-interlineado-normal: 1.5;
+  --gr-interlineado-titulo: 1.2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    /* Colores */
+    --gr-fondo: #0e1210;
+    --gr-superficie: #171c19;
+    --gr-superficie-alt: #1f2622;
+    --gr-texto: #eef2ef;
+    --gr-texto-suave: #a7b1ab;
+    --gr-borde: #2b332e;
+    --gr-borde-fuerte: #3d4741;
+    --gr-primario: #6fdaa5;
+    --gr-primario-texto: #06130c;
+    --gr-primario-suave: #163023;
+    --gr-voy: #6fdaa5;
+    --gr-voy-fondo: #14301f;
+    --gr-no-voy: #ff8f86;
+    --gr-no-voy-fondo: #3a1b18;
+    --gr-tal-vez: #f2c35a;
+    --gr-tal-vez-fondo: #3a2d12;
+    --gr-sin-votar: #a7b1ab;
+    --gr-sin-votar-fondo: #232a26;
+    --gr-foco: #8fe8bf;
+    --gr-peligro: #ff8f86;
+    --gr-exito: #6fdaa5;
+
+    /* Sombra */
+    --gr-sombra-suave: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.45);
+    --gr-sombra-media:
+      0 4px 12px rgb(0 0 0 / 0.55), 0 12px 28px rgb(0 0 0 / 0.5);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Colores */
+  --gr-fondo: #0e1210;
+  --gr-superficie: #171c19;
+  --gr-superficie-alt: #1f2622;
+  --gr-texto: #eef2ef;
+  --gr-texto-suave: #a7b1ab;
+  --gr-borde: #2b332e;
+  --gr-borde-fuerte: #3d4741;
+  --gr-primario: #6fdaa5;
+  --gr-primario-texto: #06130c;
+  --gr-primario-suave: #163023;
+  --gr-voy: #6fdaa5;
+  --gr-voy-fondo: #14301f;
+  --gr-no-voy: #ff8f86;
+  --gr-no-voy-fondo: #3a1b18;
+  --gr-tal-vez: #f2c35a;
+  --gr-tal-vez-fondo: #3a2d12;
+  --gr-sin-votar: #a7b1ab;
+  --gr-sin-votar-fondo: #232a26;
+  --gr-foco: #8fe8bf;
+  --gr-peligro: #ff8f86;
+  --gr-exito: #6fdaa5;
+
+  /* Sombra */
+  --gr-sombra-suave: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.45);
+  --gr-sombra-media: 0 4px 12px rgb(0 0 0 / 0.55), 0 12px 28px rgb(0 0 0 / 0.5);
+}
