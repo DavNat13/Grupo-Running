@@ -30,7 +30,7 @@ Resumen. El detalle está en `docs/00-reglas-de-oro.md`:
 - Máximo 150 líneas por archivo.
 - TypeScript estricto, sin `any`.
 - Secretos fuera del cliente y del repositorio.
-- RLS en todas las tablas; el navegador nunca usa la clave de servicio.
+- RLS en todas las tablas; el navegador nunca usa la secret key.
 - Toda entrada externa se valida con zod.
 - Sin scraping de redes sociales ni de sitios que lo prohíban.
 - Migraciones solo en `supabase/migrations`.
