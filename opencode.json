@@ -3,7 +3,7 @@
   "permission": {
     "edit": "allow",
     "bash": {
-      "*": "ask",
+      "*": "allow",
       "npm install*": "allow",
       "npm run *": "allow",
       "npm test*": "allow",
@@ -32,7 +32,7 @@
       "del *": "deny",
       "Remove-Item *": "deny"
     },
-    "webfetch": "ask",
-    "external_directory": "deny"
+    "webfetch": "allow",
+    "external_directory": "allow"
   }
 }
