@@ -30,4 +30,18 @@ Fase 0: base del repositorio. Ver [docs/06-fases.md](docs/06-fases.md).
 
 ## Puesta en marcha
 
-Disponible cuando termine la fase 0 (instalación de dependencias, variables de entorno y comandos de desarrollo).
+Requiere Node.js 20.9 o superior.
+
+```bash
+npm ci
+npm run dev
+```
+
+Para compilar y servir la versión de producción:
+
+```bash
+npm run build
+npm start
+```
+
+Lint, pruebas y CI se configuran en las tareas F0-02, F0-03 y F0-05 de la fase 0.

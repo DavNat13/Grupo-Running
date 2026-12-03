@@ -52,6 +52,10 @@ Si un agente de esta lista no aparece en la carpeta, se busca uno parecido con l
 
 Si se usan skills de frontend o de diseño instalados en otra herramienta, se listan aquí con su ruta antes de usarlos, y se aplican las reglas de `00-reglas-de-oro.md` por encima de ellos.
 
+| Skill | Ruta | Uso |
+|---|---|---|
+| react-best-practices | `C:\Users\David\.claude\skills\react-best-practices` | Buenas prácticas de React y Next.js: componentes de servidor, rendimiento y tamaño del paquete. Se usa en tareas de interfaz de las fases 0 y 2 a 6. |
+
 ## Qué no se delega
 
 - Decisiones de producto (qué funciona, qué se cobra, quién aprueba). Son de David.
