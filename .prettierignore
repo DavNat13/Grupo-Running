@@ -1,0 +1,11 @@
+# Prettier solo revisa codigo y configuracion del proyecto.
+# La documentacion previa queda fuera para no reescribirla en masa.
+*.md
+
+# Archivos generados o administrados por otras herramientas.
+.next/
+node_modules/
+next-env.d.ts
+package-lock.json
+*.tsbuildinfo
+opencode.json
