@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Solo existen los colores declarados: se quita la paleta por defecto. */
+@theme {
+  --color-*: initial;
+}
+
+/* Las utilidades de Tailwind apuntan a los tokens de tokens.css. */
+@theme inline {
+  --color-fondo: var(--gr-fondo);
+  --color-superficie: var(--gr-superficie);
+  --color-superficie-alt: var(--gr-superficie-alt);
+  --color-texto: var(--gr-texto);
+  --color-texto-suave: var(--gr-texto-suave);
+  --color-borde: var(--gr-borde);
+  --color-borde-fuerte: var(--gr-borde-fuerte);
+  --color-primario: var(--gr-primario);
+  --color-primario-texto: var(--gr-primario-texto);
+  --color-primario-suave: var(--gr-primario-suave);
+  --color-voy: var(--gr-voy);
+  --color-voy-fondo: var(--gr-voy-fondo);
+  --color-no-voy: var(--gr-no-voy);
+  --color-no-voy-fondo: var(--gr-no-voy-fondo);
+  --color-tal-vez: var(--gr-tal-vez);
+  --color-tal-vez-fondo: var(--gr-tal-vez-fondo);
+  --color-sin-votar: var(--gr-sin-votar);
+  --color-sin-votar-fondo: var(--gr-sin-votar-fondo);
+  --color-foco: var(--gr-foco);
+  --color-peligro: var(--gr-peligro);
+  --color-exito: var(--gr-exito);
+
+  --spacing: var(--gr-espacio-base);
+  --spacing-1: var(--gr-espacio-1);
+  --spacing-2: var(--gr-espacio-2);
+  --spacing-3: var(--gr-espacio-3);
+  --spacing-4: var(--gr-espacio-4);
+  --spacing-6: var(--gr-espacio-6);
+
+  --radius-control: var(--gr-radio-control);
+  --radius-bloque: var(--gr-radio-bloque);
+  --radius-tarjeta: var(--gr-radio-tarjeta);
+  --radius-pastilla: var(--gr-radio-pastilla);
+
+  --shadow-suave: var(--gr-sombra-suave);
+  --shadow-media: var(--gr-sombra-media);
+
+  --font-sans: var(--gr-fuente-sistema);
+  --text-12: var(--gr-texto-12);
+  --text-14: var(--gr-texto-14);
+  --text-15: var(--gr-texto-15);
+  --text-16: var(--gr-texto-16);
+  --text-17: var(--gr-texto-17);
+  --text-20: var(--gr-texto-20);
+  --text-28: var(--gr-texto-28);
+  --font-weight-titulo: var(--gr-peso-titulo);
+  --font-weight-subtitulo: var(--gr-peso-subtitulo);
+  --leading-normal: var(--gr-interlineado-normal);
+  --leading-titulo: var(--gr-interlineado-titulo);
+}
