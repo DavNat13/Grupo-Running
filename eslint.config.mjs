@@ -4,6 +4,10 @@ import nextTypescript from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 
 export default defineConfig([
+  {
+    name: "grupo-running/ignorados",
+    ignores: ["playwright-report/", "test-results/", "blob-report/"],
+  },
   ...nextVitals,
   ...nextTypescript,
   {

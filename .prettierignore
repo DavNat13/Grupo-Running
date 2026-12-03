@@ -5,6 +5,9 @@
 # Archivos generados o administrados por otras herramientas.
 .next/
 node_modules/
+playwright-report/
+test-results/
+blob-report/
 next-env.d.ts
 package-lock.json
 *.tsbuildinfo
