@@ -7,8 +7,8 @@ El grupo es de 5 personas y los datos son de bajo impacto (carreras y votos). Au
 | Amenaza | Riesgo | Control | Estado |
 |---|---|---|---|
 | Alguien entra como otra persona conociendo su nombre de usuario | Alto para el voto, bajo para el resto | Aceptado por decisión del grupo. Se registra cada cambio de voto con fecha. Opción futura: PIN o contraseña | Aceptado |
-| Lectura o escritura directa a la base desde el navegador | Alto | RLS en todas las tablas, sin políticas anónimas, clave de servicio solo en el servidor | Control obligatorio |
-| Fuga de la clave de servicio | Alto | Variables de entorno, GitHub Secrets, nunca en el cliente ni en el repositorio, rotación si se expone | Control obligatorio |
+| Lectura o escritura directa a la base desde el navegador | Alto | RLS en todas las tablas, sin políticas anónimas, secret key solo en el servidor | Control obligatorio |
+| Fuga de la secret key | Alto | Variables de entorno, GitHub Secrets, nunca en el cliente ni en el repositorio, rotación si se expone | Control obligatorio |
 | Inyección de HTML o scripts (XSS) | Medio | React escapa por defecto. Prohibido dangerouslySetInnerHTML. Texto pegado tratado como texto | Control obligatorio |
 | Datos inválidos desde formularios, bot o IA | Medio | Validación con zod en cada entrada | Control obligatorio |
 | Peticiones falsificadas desde otro sitio (CSRF) | Medio | Acciones del servidor, cookie SameSite=Lax, verificación de origen | Control obligatorio |
@@ -29,7 +29,7 @@ El grupo es de 5 personas y los datos son de bajo impacto (carreras y votos). Au
 
 - `.env.local` nunca se sube al repositorio (está en .gitignore).
 - `.env.example` documenta los nombres de las variables sin valores.
-- Variables necesarias: URL de Supabase, clave pública (anon), clave de servicio, secreto de firma de sesión, clave de la API de IA.
+- Variables necesarias: URL de Supabase, publishable key, secret key, secreto de firma de sesión, clave de la API de IA.
 - GitHub Actions usa secretos del repositorio para el bot.
 - Si una clave aparece en un commit, se rota de inmediato, aunque el commit se borre.
 
@@ -50,6 +50,6 @@ El grupo es de 5 personas y los datos son de bajo impacto (carreras y votos). Au
 
 1. Lista de controles de este documento marcada en el PR de la fase 9.
 2. npm audit sin vulnerabilidades altas o críticas.
-3. Prueba manual: intentar leer la tabla desde el navegador con la clave pública y recibir rechazo.
-4. Revisar que el bundle del navegador no contenga la clave de servicio.
+3. Prueba manual: intentar leer la tabla desde el navegador con la publishable key y recibir rechazo.
+4. Revisar que el bundle del navegador no contenga la secret key.
 5. Probar el límite de intentos de acceso.

@@ -78,7 +78,7 @@ bot_ejecuciones
   nuevas            int
 ```
 
-Reglas en la base: RLS activado en las cuatro tablas, sin políticas para el rol anónimo. La clave de servicio solo existe en el servidor y en GitHub Actions.
+Reglas en la base: RLS activado en las cuatro tablas, sin políticas para el rol anónimo. La secret key solo existe en el servidor y en GitHub Actions.
 
 ## Sesión
 
