@@ -52,9 +52,13 @@ npm start
 | `npm run lint` | ESLint y verificación de formato con Prettier. |
 | `npm run format` | Escribe el formato con Prettier. |
 | `npm run typecheck` | Genera los tipos de Next con `next typegen` y revisa con `tsc --noEmit`. |
+| `npm test` | Pruebas unitarias con Vitest (`tests/unit`). |
+| `npm run test:e2e` | Pruebas end-to-end con Playwright (`tests/e2e`) en 360 px y escritorio. |
 | `npm run build` | Compila la versión de producción. |
 | `npm start` | Sirve la versión compilada. |
 
+Antes de correr `npm run test:e2e` por primera vez, instala el navegador de Playwright: `npx playwright install chromium`. Playwright levanta el servidor de desarrollo por su cuenta en el puerto 3100; si ya hay uno en ese puerto, lo reutiliza.
+
 El chequeo de tipos usa TypeScript 7.0.2, instalado como `typescript7`. El paquete `typescript` apunta a la API 6.0 (`@typescript/typescript6`) porque ESLint todavía la necesita y porque `next build` resuelve esa API y su compilador; como además trae su propio `tsc`, `npm run typecheck` invoca el binario de `typescript7` de forma explícita. El motivo está en [docs/09-bitacora.md](docs/09-bitacora.md).
 
-Prettier revisa solo código y configuración. La documentación (`*.md`), los generados (`.next/`, `next-env.d.ts`, `*.tsbuildinfo`), el lockfile y `opencode.json` quedan fuera según `.prettierignore`; el motivo está en [docs/09-bitacora.md](docs/09-bitacora.md). Las pruebas y la CI se configuran en las tareas F0-03 y F0-05 de la fase 0.
+Prettier revisa solo código y configuración. La documentación (`*.md`), los generados (`.next/`, `next-env.d.ts`, `*.tsbuildinfo`), el lockfile y `opencode.json` quedan fuera según `.prettierignore`; el motivo está en [docs/09-bitacora.md](docs/09-bitacora.md). La CI se configura en la tarea F0-05 de la fase 0.
