@@ -1,3 +1,5 @@
+import { redactar } from "./redaccion";
+import { variablesFaltantes } from "./config";
 import {
   cerrarEjecucion,
   guardarPendientes,
@@ -21,6 +23,13 @@ function hoyIso(): string {
 
 // Ejecuta el bot una vez: lee la portada de corre.cl, abre cada evento y guarda las carreras de la región como pendientes.
 async function ejecutar(): Promise<number> {
+  const faltantes = variablesFaltantes(process.env);
+  if (faltantes.length > 0) {
+    console.log(
+      `Faltan variables de entorno: ${faltantes.join(", ")}. Nada se guardó.`,
+    );
+    return 1;
+  }
   const fuente = FUENTES[0];
   if (!fuente) {
     console.log("No hay fuentes activas.");
@@ -69,8 +78,13 @@ ejecutar()
   .then((codigo) => {
     process.exitCode = codigo;
   })
-  .catch(() => {
-    // Sin detalles de error: podrían contener datos de conexión.
-    console.log("La ejecución del bot terminó con un error interno.");
+  .catch((error: unknown) => {
+    const secretos = [
+      process.env.SUPABASE_SECRET_KEY ?? "",
+      process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+    ];
+    console.log(
+      `La ejecución del bot terminó con un error interno: ${redactar(error, secretos)}`,
+    );
     process.exitCode = 1;
   });
