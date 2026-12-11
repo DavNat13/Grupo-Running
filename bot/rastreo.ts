@@ -7,7 +7,7 @@ const MAX_TEXTO = 15_000;
 const USER_AGENT = `${AGENTE}/1.0 (revision de calendario de carreras; sin datos personales)`;
 
 export type Lectura =
-  { ok: true; texto: string } | { ok: false; motivo: string };
+  { ok: true; html: string; texto: string } | { ok: false; motivo: string };
 
 // Convierte HTML en texto plano legible para el modelo. Quita scripts, estilos y etiquetas.
 export function htmlATexto(html: string): string {
@@ -111,5 +111,5 @@ export async function leerPaginaPublica(
 
   const html = await leerCuerpo(respuesta);
   if (html === null) return { ok: false, motivo: "página demasiado grande" };
-  return { ok: true, texto: htmlATexto(html) };
+  return { ok: true, html, texto: htmlATexto(html) };
 }

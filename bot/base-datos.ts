@@ -67,7 +67,7 @@ export async function guardarPendientes(
       ...carrera,
       estado: "pendiente",
       origen: "bot",
-      url_origen: urlOrigen,
+      url_origen: carrera.link ?? urlOrigen,
       creado_por: null,
       huella,
       actualizado_en: new Date().toISOString(),
