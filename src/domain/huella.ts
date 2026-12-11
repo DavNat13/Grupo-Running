@@ -1,4 +1,3 @@
-import "server-only";
 import { createHash } from "node:crypto";
 
 // Huella de una carrera: misma fuente, nombre y fecha dan siempre la misma huella.

@@ -1,13 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
+﻿import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
 import { esquemaCarrera } from "../../src/schemas/carrera";
-import { huellaCarrera } from "../../src/server/huella";
+import { huellaCarrera } from "../../src/domain/huella";
 
 const VALIDA = {
-  nombre: "Media Maratón Ruta de los Ulmos",
-  distancia: "21K · 10K",
+  nombre: "Media MaratÃ³n Ruta de los Ulmos",
+  distancia: "21K Â· 10K",
   fecha: "2027-02-14",
   hora: "08:30",
   lugar: "Puerto Montt",
@@ -19,7 +19,7 @@ const VALIDA = {
 };
 
 describe("esquema de carrera", () => {
-  it("acepta una carrera completa y convierte los vacíos en nulos", () => {
+  it("acepta una carrera completa y convierte los vacÃ­os en nulos", () => {
     const resultado = esquemaCarrera.safeParse({
       ...VALIDA,
       notas: "",
@@ -71,7 +71,7 @@ describe("esquema de carrera", () => {
 });
 
 describe("huella de carrera", () => {
-  it("es la misma para la misma fuente, nombre y fecha, sin importar mayúsculas", () => {
+  it("es la misma para la misma fuente, nombre y fecha, sin importar mayÃºsculas", () => {
     const a = huellaCarrera("corre.cl", "Ulmos", "2027-02-14");
     const b = huellaCarrera(" Corre.CL ", "ulmos", "2027-02-14");
     expect(a).toBe(b);

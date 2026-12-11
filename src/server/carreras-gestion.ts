@@ -1,7 +1,7 @@
-import "server-only";
+﻿import "server-only";
 import type { Carrera, EstadoCarrera, OrigenCarrera } from "@/domain/carreras";
 import type { DatosCarrera } from "@/schemas/carrera";
-import { huellaCarrera } from "@/server/huella";
+import { huellaCarrera } from "@/domain/huella";
 import { clienteServidor } from "@/server/supabase";
 
 const COLUMNAS =
@@ -29,7 +29,7 @@ export async function crearCarreraPendiente(
   if (existente.data !== null) {
     return existente.data.estado === "rechazada"
       ? { ok: false, error: "Esta carrera ya fue rechazada antes." }
-      : { ok: false, error: "Esta carrera ya está registrada." };
+      : { ok: false, error: "Esta carrera ya estÃ¡ registrada." };
   }
 
   const { error } = await cliente.from("carreras").insert({
@@ -65,7 +65,7 @@ export async function editarCarreraPendiente(
     return { ok: false, error: "No se pudo guardar los cambios." };
   }
   if ((data ?? []).length === 0) {
-    return { ok: false, error: "La carrera ya no está pendiente." };
+    return { ok: false, error: "La carrera ya no estÃ¡ pendiente." };
   }
   return { ok: true };
 }
@@ -82,10 +82,10 @@ export async function decidirCarrera(
     .eq("estado", "pendiente")
     .select("id");
   if (error !== null) {
-    return { ok: false, error: "No se pudo registrar la decisión." };
+    return { ok: false, error: "No se pudo registrar la decisiÃ³n." };
   }
   if ((data ?? []).length === 0) {
-    return { ok: false, error: "La carrera ya no está pendiente." };
+    return { ok: false, error: "La carrera ya no estÃ¡ pendiente." };
   }
   return { ok: true };
 }
