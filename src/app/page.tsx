@@ -1,23 +1,113 @@
+import { Boton } from "@/components/ui/Boton";
+import { Calendario } from "@/components/calendario/Calendario";
+import { TarjetaCarrera } from "@/components/carreras/TarjetaCarrera";
+import { Cabecera } from "@/components/layout/Cabecera";
+import { EstadoVacio } from "@/components/ui/EstadoVacio";
+import { Icono } from "@/components/icons/Icono";
+import { esFechaValida, mesDesdeTexto, textoMes } from "@/domain/calendario";
 import { cerrarSesion } from "@/server/acceso";
+import { carrerasAprobadas } from "@/server/carreras";
+import { listarPersonas } from "@/server/personas";
 import { exigirSesion } from "@/server/proteccion";
+import { votosDeCarreras } from "@/server/votos";
 
-export default async function PaginaInicio() {
+type Parametros = Promise<{ mes?: string; dia?: string }>;
+
+export default async function PaginaInicio({
+  searchParams,
+}: {
+  searchParams: Parametros;
+}) {
   const persona = await exigirSesion();
+  const { mes: mesParam, dia: diaParam } = await searchParams;
+
+  const hoy = new Date();
+  const hoyIso = hoy.toISOString().slice(0, 10);
+  const mes = mesDesdeTexto(mesParam, hoy);
+  const prefijo = textoMes(mes);
+  const diaSeleccionado =
+    esFechaValida(diaParam) && diaParam.startsWith(prefijo) ? diaParam : null;
+  const ultimoDia = new Date(Date.UTC(mes.anio, mes.mes, 0)).getUTCDate();
+
+  const [carreras, personas] = await Promise.all([
+    carrerasAprobadas(
+      `${prefijo}-01`,
+      `${prefijo}-${String(ultimoDia).padStart(2, "0")}`,
+    ),
+    listarPersonas(),
+  ]);
+
+  const conteoPorDia: Record<string, number> = {};
+  for (const carrera of carreras) {
+    conteoPorDia[carrera.fecha] = (conteoPorDia[carrera.fecha] ?? 0) + 1;
+  }
+
+  const visibles = diaSeleccionado
+    ? carreras.filter((c) => c.fecha === diaSeleccionado)
+    : carreras;
+  const votos = await votosDeCarreras(visibles.map((c) => c.id));
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-6">
-      <header className="flex items-center justify-between gap-3">
-        <h1 className="text-lg font-bold text-texto">Carreras Puerto Montt</h1>
-        <form action={cerrarSesion}>
-          <button
-            type="submit"
-            className="min-h-11 rounded-control border border-borde bg-superficie px-4 text-sm font-semibold text-texto"
-          >
-            Cerrar sesión de {persona.nombre}
-          </button>
-        </form>
-      </header>
-      <p className="text-texto-suave">El calendario se agrega en la fase 4.</p>
-    </main>
+    <>
+      <Cabecera
+        acciones={
+          <form action={cerrarSesion}>
+            <Boton
+              type="submit"
+              variante="secundario"
+              aria-label={`Cerrar sesión de ${persona.nombre}`}
+            >
+              <Icono nombre="salir" />
+              <span className="max-sm:sr-only">Salir</span>
+            </Boton>
+          </form>
+        }
+      />
+      <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
+        <p className="text-sm text-texto-suave">
+          Hola, {persona.nombre}. Estas son las carreras aprobadas por el grupo.
+        </p>
+
+        <Calendario
+          mes={mes}
+          conteoPorDia={conteoPorDia}
+          diaSeleccionado={diaSeleccionado}
+          hoy={hoyIso}
+        />
+
+        <section aria-labelledby="titulo-lista" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="titulo-lista" className="text-lg font-bold text-texto">
+              {diaSeleccionado ? "Carreras del día" : "Carreras del mes"}
+            </h2>
+            {diaSeleccionado ? (
+              <a
+                href={`/?mes=${prefijo}`}
+                className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-primario focus-visible:outline-2 focus-visible:outline-foco"
+              >
+                Ver todo el mes
+              </a>
+            ) : null}
+          </div>
+
+          {visibles.length === 0 ? (
+            <EstadoVacio titulo="No hay carreras aprobadas para mostrar.">
+              Las carreras aparecen aquí cuando el grupo las aprueba.
+            </EstadoVacio>
+          ) : (
+            <div className="grid gap-4">
+              {visibles.map((carrera) => (
+                <TarjetaCarrera
+                  key={carrera.id}
+                  carrera={carrera}
+                  personas={personas}
+                  votos={votos[carrera.id] ?? {}}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+    </>
   );
 }
