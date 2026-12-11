@@ -2,7 +2,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Icono } from "@/components/icons/Icono";
 import { BotonTema } from "@/components/layout/BotonTema";
-import { MarcaGrupo } from "@/components/layout/Marca";
 import { NOMBRE_COOKIE_TEMA, temaDesde } from "@/domain/tema";
 import { sesionActual } from "@/server/proteccion";
 import { LoginForm } from "./LoginForm";
@@ -21,12 +20,9 @@ export default async function PaginaLogin() {
     <>
       <header className="border-b-2 border-borde-fuerte bg-tinta text-tinta-texto">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <MarcaGrupo />
-            <span className="font-display text-lg leading-none font-extrabold tracking-tight">
-              Grupo Running
-            </span>
-          </div>
+          <span className="font-display text-xl leading-none font-extrabold tracking-tight">
+            Grupo Running
+          </span>
           <div className="ml-auto">
             <BotonTema temaInicial={tema} />
           </div>
@@ -42,10 +38,6 @@ export default async function PaginaLogin() {
           <h1 className="font-display text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-6xl">
             Carreras del grupo
           </h1>
-          <p className="max-w-md text-sm text-texto-suave">
-            Cinco amigos, un solo calendario. Revisa las carreras aprobadas,
-            vota tu asistencia y decide cuáles son para el grupo.
-          </p>
           <ul className="grid gap-3 text-sm text-texto">
             {BENEFICIOS.map((beneficio) => (
               <li key={beneficio.texto} className="flex items-center gap-3">
