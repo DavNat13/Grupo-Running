@@ -90,6 +90,18 @@ export async function decidirCarrera(
   return { ok: true };
 }
 
+// Cuenta las carreras que esperan decisión, para el contador del botón Pendientes.
+export async function contarPendientes(): Promise<number> {
+  const { count, error } = await clienteServidor()
+    .from("carreras")
+    .select("id", { count: "exact", head: true })
+    .eq("estado", "pendiente");
+  if (error !== null) {
+    throw new Error("No se pudieron contar las carreras pendientes.");
+  }
+  return count ?? 0;
+}
+
 export async function listarPendientes(): Promise<Carrera[]> {
   const { data, error } = await clienteServidor()
     .from("carreras")
