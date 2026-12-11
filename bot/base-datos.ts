@@ -73,7 +73,9 @@ export async function guardarPendientes(
       actualizado_en: new Date().toISOString(),
     });
     if (insercion.error !== null)
-      throw new Error("No se pudo guardar una carrera pendiente.");
+      throw new Error(
+        `No se pudo guardar una carrera pendiente: ${insercion.error.message}`,
+      );
     nuevas += 1;
   }
   return { nuevas, existentes };
