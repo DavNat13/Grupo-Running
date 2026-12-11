@@ -4,6 +4,8 @@ Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisió
 
 ## 2026-12-12
 
+- **F8 bot de búsqueda:** lee solo fuentes HTTPS de la lista, respeta robots.txt, pide al modelo carreras públicas y guarda pendientes con origen bot y huella. Hallazgo corregido: el modelo usa null para datos ausentes y el esquema no los admitía; se descartaban carreras válidas. Auditoría: una alerta baja en esbuild (herramienta de desarrollo usada por tsx); el umbral de la CI es alto y no la bloquea. Fuentes pendientes de validar una por una.
+
 - **F6 carga y pendientes:** cualquier persona con sesión puede cargar, editar, aprobar o rechazar carreras pendientes. Motivo: el grupo es de 5 personas y ninguna decisión de quién aprueba se ha confirmado todavía; queda abierta para David. Las carreras nuevas entran siempre como pendientes. La huella (fuente, nombre y fecha) impide duplicados y una carrera rechazada no vuelve con los mismos datos.
 
 
