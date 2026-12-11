@@ -9,7 +9,17 @@ import {
 } from "react";
 import { Icono } from "@/components/icons/Icono";
 import { fechaCorta } from "@/domain/carreras";
-import { esNueva, textoEstado, type Novedad } from "@/domain/novedades";
+import {
+  coincideCiudades,
+  esNueva,
+  esSocialRun,
+  textoEstado,
+  type Novedad,
+} from "@/domain/novedades";
+import {
+  FiltroCiudades,
+  useCiudadesElegidas,
+} from "@/components/novedades/FiltroCiudades";
 
 const CLAVE_ULTIMA_VISTA = "gr_novedades_vistas";
 const EVENTO_CAMBIO = "gr-novedades-cambio";
@@ -37,7 +47,11 @@ function ningunaVista(): null {
 }
 
 // Campana de novedades: cuenta lo que cambió desde la última vez que se abrió el panel.
-export function PanelNovedades({ novedades }: { novedades: Novedad[] }) {
+export function PanelNovedades({ novedades: todas }: { novedades: Novedad[] }) {
+  const [elegidas] = useCiudadesElegidas();
+  const novedades = todas.filter((novedad) =>
+    coincideCiudades(novedad.lugar, elegidas),
+  );
   const [abierto, setAbierto] = useState(false);
   const [vistasAlAbrir, setVistasAlAbrir] = useState<string | null>(null);
   const ultimaVista = useSyncExternalStore(
@@ -122,6 +136,7 @@ export function PanelNovedades({ novedades }: { novedades: Novedad[] }) {
             <h2 className="text-sm font-bold text-texto">Novedades</h2>
             <span className="text-xs text-texto-suave">Últimos 30 días</span>
           </header>
+          <FiltroCiudades />
           {novedades.length === 0 ? (
             <p className="px-4 py-6 text-sm text-texto-suave">
               Todavía no hay novedades.
@@ -160,6 +175,11 @@ export function PanelNovedades({ novedades }: { novedades: Novedad[] }) {
                         {esNuevaAhora ? (
                           <span className="rounded-full bg-acento px-2 py-0.5 text-[11px] font-bold text-acento-texto">
                             Nueva
+                          </span>
+                        ) : null}
+                        {esSocialRun(novedad.nombre) ? (
+                          <span className="rounded-control bg-tinta px-2 py-0.5 text-[11px] font-bold text-tinta-texto">
+                            Social run
                           </span>
                         ) : null}
                       </p>
