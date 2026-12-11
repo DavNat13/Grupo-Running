@@ -9,16 +9,18 @@ import {
 } from "@/domain/carreras";
 import type { Persona } from "@/domain/usuarios";
 import type { VotoTexto } from "@/domain/votos";
+import { VotosBotones } from "@/components/votos/VotosBotones";
 import { AsistenciaPersonas } from "./AsistenciaPersonas";
 
 type Props = {
   carrera: Carrera;
   personas: Persona[];
   votos: Record<string, VotoTexto>;
+  miVoto: VotoTexto | null;
 };
 
 // Tarjeta de una carrera aprobada: fecha, datos clave, asistencia y acceso al detalle.
-export function TarjetaCarrera({ carrera, personas, votos }: Props) {
+export function TarjetaCarrera({ carrera, personas, votos, miVoto }: Props) {
   const dia = Number(carrera.fecha.split("-")[2]);
 
   return (
@@ -57,6 +59,9 @@ export function TarjetaCarrera({ carrera, personas, votos }: Props) {
         </ul>
 
         <div className="mt-4 border-t border-borde pt-3">
+          <div className="mb-3">
+            <VotosBotones carreraId={carrera.id} miVoto={miVoto} />
+          </div>
           <AsistenciaPersonas personas={personas} votos={votos} />
         </div>
 

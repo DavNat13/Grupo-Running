@@ -4,6 +4,7 @@ import { AsistenciaPersonas } from "@/components/carreras/AsistenciaPersonas";
 import { Icono } from "@/components/icons/Icono";
 import { Cabecera } from "@/components/layout/Cabecera";
 import { Etiqueta } from "@/components/ui/Etiqueta";
+import { VotosBotones } from "@/components/votos/VotosBotones";
 import {
   enlaceSeguro,
   fechaLarga,
@@ -35,7 +36,7 @@ export default async function PaginaCarrera({
 }: {
   params: Parametros;
 }) {
-  await exigirSesion();
+  const persona = await exigirSesion();
   const { id } = await params;
 
   const carrera = await carreraAprobadaPorId(id);
@@ -107,6 +108,19 @@ export default async function PaginaCarrera({
               Esta carrera no tiene link de inscripción.
             </p>
           )}
+
+          <section
+            aria-labelledby="titulo-tu-voto"
+            className="flex flex-col gap-2"
+          >
+            <h2 id="titulo-tu-voto" className="text-sm font-bold text-texto">
+              Tu asistencia
+            </h2>
+            <VotosBotones
+              carreraId={carrera.id}
+              miVoto={votos[carrera.id]?.[persona.usuario] ?? null}
+            />
+          </section>
 
           <section
             aria-labelledby="titulo-asistencia"
