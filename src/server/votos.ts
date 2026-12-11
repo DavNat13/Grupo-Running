@@ -25,3 +25,48 @@ export async function votosDeCarreras(
   }
   return resultado;
 }
+
+// Voto actual de una persona en una carrera, o null si no ha votado.
+export async function votoDePersona(
+  carreraId: string,
+  usuario: string,
+): Promise<VotoTexto | null> {
+  const { data, error } = await clienteServidor()
+    .from("votos")
+    .select("voto")
+    .eq("carrera_id", carreraId)
+    .eq("usuario", usuario)
+    .maybeSingle();
+  if (error !== null) {
+    throw new Error("No se pudo leer el voto.");
+  }
+  return (data?.voto as VotoTexto | undefined) ?? null;
+}
+
+// Guarda el voto de una persona, o lo quita si nuevoVoto es null.
+export async function escribirVoto(
+  carreraId: string,
+  usuario: string,
+  nuevoVoto: VotoTexto | null,
+): Promise<void> {
+  const cliente = clienteServidor();
+  const resultado =
+    nuevoVoto === null
+      ? await cliente
+          .from("votos")
+          .delete()
+          .eq("carrera_id", carreraId)
+          .eq("usuario", usuario)
+      : await cliente.from("votos").upsert(
+          {
+            carrera_id: carreraId,
+            usuario,
+            voto: nuevoVoto,
+            actualizado_en: new Date().toISOString(),
+          },
+          { onConflict: "carrera_id,usuario" },
+        );
+  if (resultado.error !== null) {
+    throw new Error("No se pudo guardar el voto.");
+  }
+}

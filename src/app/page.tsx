@@ -102,6 +102,7 @@ export default async function PaginaInicio({
                   carrera={carrera}
                   personas={personas}
                   votos={votos[carrera.id] ?? {}}
+                  miVoto={votos[carrera.id]?.[persona.usuario] ?? null}
                 />
               ))}
             </div>
