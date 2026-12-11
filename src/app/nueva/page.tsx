@@ -1,6 +1,5 @@
-import { FormularioCarrera } from "@/components/carreras/FormularioCarrera";
+import { CargaAsistida } from "@/components/carreras/CargaAsistida";
 import { Cabecera } from "@/components/layout/Cabecera";
-import { crearCarrera } from "@/server/carreras-acciones";
 import { exigirSesion } from "@/server/proteccion";
 
 export default async function PaginaNuevaCarrera() {
@@ -13,15 +12,10 @@ export default async function PaginaNuevaCarrera() {
         <header className="flex flex-col gap-1">
           <h1 className="text-xl font-bold text-texto">Cargar una carrera</h1>
           <p className="text-sm text-texto-suave">
-            La carrera queda pendiente hasta que el grupo la apruebe. Puedes
-            copiar los datos desde la publicación o la web del organizador.
+            La carrera queda pendiente hasta que el grupo la apruebe.
           </p>
         </header>
-        <FormularioCarrera
-          accion={crearCarrera}
-          textoBoton="Guardar como pendiente"
-          mensajeExito="Carrera guardada como pendiente. Revísala en Pendientes."
-        />
+        <CargaAsistida />
       </main>
     </>
   );
