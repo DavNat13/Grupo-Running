@@ -24,10 +24,10 @@ export function TarjetaCarrera({ carrera, personas, votos, miVoto }: Props) {
   const dia = Number(carrera.fecha.split("-")[2]);
 
   return (
-    <article className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 rounded-bloque border border-borde bg-superficie p-4 shadow-sm max-sm:grid-cols-[52px_minmax(0,1fr)] max-sm:gap-3 max-sm:p-3">
+    <article className="tarjeta-marca grid animate-subir grid-cols-[64px_minmax(0,1fr)] gap-4 rounded-tarjeta border border-borde bg-superficie p-4 pt-5 shadow-suave transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-media max-sm:grid-cols-[52px_minmax(0,1fr)] max-sm:gap-3 max-sm:p-3">
       <div
         aria-hidden="true"
-        className="flex h-fit flex-col items-center rounded-control bg-primario-suave py-2 text-primario"
+        className="flex h-fit flex-col items-center rounded-control bg-acento py-2 text-acento-texto"
       >
         <span className="text-2xl font-bold leading-none">{dia}</span>
         <span className="mt-1 text-xs font-bold uppercase">
@@ -45,15 +45,15 @@ export function TarjetaCarrera({ carrera, personas, votos, miVoto }: Props) {
 
         <ul className="mt-3 grid gap-1.5 text-sm text-texto-suave">
           <li className="flex gap-2">
-            <Icono nombre="pin" className="mt-0.5 text-primario" />
+            <Icono nombre="pin" className="mt-0.5 text-primario-fuerte" />
             <span>{carrera.lugar}</span>
           </li>
           <li className="flex gap-2">
-            <Icono nombre="reloj" className="mt-0.5 text-primario" />
+            <Icono nombre="reloj" className="mt-0.5 text-primario-fuerte" />
             <span>{textoHora(carrera.hora)}</span>
           </li>
           <li className="flex gap-2">
-            <Icono nombre="etiqueta" className="mt-0.5 text-primario" />
+            <Icono nombre="etiqueta" className="mt-0.5 text-primario-fuerte" />
             <span>{textoCosto(carrera)}</span>
           </li>
         </ul>
@@ -68,7 +68,7 @@ export function TarjetaCarrera({ carrera, personas, votos, miVoto }: Props) {
         <div className="mt-3 flex justify-end">
           <Link
             href={`/carreras/${carrera.id}`}
-            className="inline-flex min-h-11 items-center gap-1 rounded-control px-3 text-sm font-semibold text-primario hover:bg-primario-suave focus-visible:outline-2 focus-visible:outline-foco"
+            className="inline-flex min-h-11 items-center gap-1 rounded-control px-3 text-sm font-semibold text-texto underline decoration-primario decoration-2 underline-offset-4 hover:bg-primario-suave focus-visible:outline-2 focus-visible:outline-foco"
           >
             Ver detalle
             <Icono nombre="flecha-derecha" />

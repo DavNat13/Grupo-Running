@@ -54,7 +54,7 @@ export default async function PaginaCarrera({
       <main className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6">
         <Link
           href="/"
-          className="inline-flex min-h-11 w-fit items-center gap-1 rounded-control px-2 text-sm font-semibold text-primario focus-visible:outline-2 focus-visible:outline-foco"
+          className="inline-flex min-h-11 w-fit items-center gap-1 rounded-control px-2 text-sm font-semibold text-texto underline decoration-primario decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-foco"
         >
           <Icono nombre="flecha-izquierda" />
           Volver al calendario
@@ -98,7 +98,7 @@ export default async function PaginaCarrera({
               href={enlace}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-control bg-primario px-4 text-sm font-semibold text-primario-texto focus-visible:outline-2 focus-visible:outline-foco"
+              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-control bg-primario px-4 text-sm font-semibold text-texto underline decoration-primario decoration-2 underline-offset-4-texto focus-visible:outline-2 focus-visible:outline-foco"
             >
               <Icono nombre="enlace" />
               Ir a la inscripción

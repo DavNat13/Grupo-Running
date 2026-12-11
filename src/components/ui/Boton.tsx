@@ -11,7 +11,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 const CLASES: Record<Variante, string> = {
   primario: "bg-primario text-primario-texto border-primario",
   secundario: "bg-superficie text-texto border-borde",
-  fantasma: "bg-transparent text-primario border-transparent",
+  fantasma: "bg-transparent text-texto border-transparent",
   peligro: "bg-superficie text-peligro border-borde",
 };
 

@@ -4,6 +4,8 @@ Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisió
 
 ## 2026-12-12
 
+- **Rediseño visual (paleta Invincible):** colores amarillo #ffe556, celeste #00bcf0 y gris carbón #303539 como tokens; fondo gris claro con textura de puntos; modo claro por defecto (el oscuro solo con data-theme). Texto oscuro sobre celeste para cumplir contraste. Fuente Plus Jakarta Sans (next/font). Tarjetas con animación de entrada, elevación al pasar el cursor y franja de color. Panel de novedades: carreras aprobadas o pendientes de los últimos 30 días, con contador de nuevas desde la última apertura (guardado en el navegador de cada persona). Corrección de codificación: tokens.css y layout.tsx tenían tildes corruptas; se reescribieron en UTF-8.
+
 - **F9 seguridad y cierre:** encabezados HTTP en next.config.ts (Content-Security-Policy sin unsafe-eval fuera de desarrollo, frame-ancestors none, nosniff, Referrer-Policy, Permissions-Policy, HSTS, sin X-Powered-By). Revision: prueba de RLS contra la base real 8/8; cero claves en el paquete del navegador; cero dangerouslySetInnerHTML y cero SQL crudo; auditoria sin vulnerabilidades altas. Pruebas e2e: encabezados, sin desbordamiento en 360 px y validacion del acceso (8/8).
 
 - **F8 bot de búsqueda:** lee solo fuentes HTTPS de la lista, respeta robots.txt, pide al modelo carreras públicas y guarda pendientes con origen bot y huella. Hallazgo corregido: el modelo usa null para datos ausentes y el esquema no los admitía; se descartaban carreras válidas. Auditoría: una alerta baja en esbuild (herramienta de desarrollo usada por tsx); el umbral de la CI es alto y no la bloquea. Fuentes pendientes de validar una por una.

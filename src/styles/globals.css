@@ -15,8 +15,12 @@
   --color-borde: var(--gr-borde);
   --color-borde-fuerte: var(--gr-borde-fuerte);
   --color-primario: var(--gr-primario);
+  --color-primario-fuerte: var(--gr-primario-fuerte);
   --color-primario-texto: var(--gr-primario-texto);
   --color-primario-suave: var(--gr-primario-suave);
+  --color-acento: var(--gr-acento);
+  --color-acento-texto: var(--gr-acento-texto);
+  --color-acento-suave: var(--gr-acento-suave);
   --color-voy: var(--gr-voy);
   --color-voy-fondo: var(--gr-voy-fondo);
   --color-no-voy: var(--gr-no-voy);
@@ -56,4 +60,82 @@
   --font-weight-subtitulo: var(--gr-peso-subtitulo);
   --leading-normal: var(--gr-interlineado-normal);
   --leading-titulo: var(--gr-interlineado-titulo);
+
+  --animate-subir: subir 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-aparecer: aparecer 0.35s ease-out both;
+  --animate-pulso: pulso 1.8s ease-in-out infinite;
+}
+
+/* Fondo gris suave con textura de puntos muy sutil. */
+body {
+  background-color: var(--gr-fondo);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(48 53 57 / 0.07) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  min-height: 100dvh;
+}
+
+/* Vidrio para la cabecera: superficie translúcida con desenfoque. */
+.vidrio {
+  background-color: color-mix(in srgb, var(--gr-superficie) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/* Borde con brillo de color de marca en la parte superior de las tarjetas. */
+.tarjeta-marca {
+  position: relative;
+  overflow: hidden;
+}
+.tarjeta-marca::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gr-primario), var(--gr-acento));
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 229 86 / 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(255 229 86 / 0);
+  }
+}
+
+/* Respeta a quien pide menos movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

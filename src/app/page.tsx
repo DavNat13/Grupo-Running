@@ -7,7 +7,9 @@ import { EstadoVacio } from "@/components/ui/EstadoVacio";
 import { Icono } from "@/components/icons/Icono";
 import { esFechaValida, mesDesdeTexto, textoMes } from "@/domain/calendario";
 import { cerrarSesion } from "@/server/acceso";
-import { carrerasAprobadas } from "@/server/carreras";
+import { carrerasAprobadas, novedadesDesde } from "@/server/carreras";
+import { PanelNovedades } from "@/components/novedades/PanelNovedades";
+import { DIAS_NOVEDADES } from "@/domain/novedades";
 import { listarPersonas } from "@/server/personas";
 import { exigirSesion } from "@/server/proteccion";
 import { votosDeCarreras } from "@/server/votos";
@@ -30,12 +32,16 @@ export default async function PaginaInicio({
     esFechaValida(diaParam) && diaParam.startsWith(prefijo) ? diaParam : null;
   const ultimoDia = new Date(Date.UTC(mes.anio, mes.mes, 0)).getUTCDate();
 
-  const [carreras, personas] = await Promise.all([
+  const desdeNovedades = new Date(
+    hoy.getTime() - DIAS_NOVEDADES * 86_400_000,
+  ).toISOString();
+  const [carreras, personas, novedades] = await Promise.all([
     carrerasAprobadas(
       `${prefijo}-01`,
       `${prefijo}-${String(ultimoDia).padStart(2, "0")}`,
     ),
     listarPersonas(),
+    novedadesDesde(desdeNovedades),
   ]);
 
   const conteoPorDia: Record<string, number> = {};
@@ -52,16 +58,19 @@ export default async function PaginaInicio({
     <>
       <Cabecera
         acciones={
-          <form action={cerrarSesion}>
-            <Boton
-              type="submit"
-              variante="secundario"
-              aria-label={`Cerrar sesión de ${persona.nombre}`}
-            >
-              <Icono nombre="salir" />
-              <span className="max-sm:sr-only">Salir</span>
-            </Boton>
-          </form>
+          <>
+            <PanelNovedades novedades={novedades} />
+            <form action={cerrarSesion}>
+              <Boton
+                type="submit"
+                variante="secundario"
+                aria-label={`Cerrar sesión de ${persona.nombre}`}
+              >
+                <Icono nombre="salir" />
+                <span className="max-sm:sr-only">Salir</span>
+              </Boton>
+            </form>
+          </>
         }
       />
       <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
@@ -103,7 +112,7 @@ export default async function PaginaInicio({
             {diaSeleccionado ? (
               <a
                 href={`/?mes=${prefijo}`}
-                className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-primario focus-visible:outline-2 focus-visible:outline-foco"
+                className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-texto underline decoration-primario decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-foco"
               >
                 Ver todo el mes
               </a>
