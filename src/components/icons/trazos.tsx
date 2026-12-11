@@ -26,7 +26,8 @@ export type NombreIcono =
   | "ojo"
   | "lapiz"
   | "moneda"
-  | "globo";
+  | "globo"
+  | "menu";
 
 export const TRAZOS: Record<NombreIcono, ReactNode> = {
   correr: (
@@ -140,6 +141,11 @@ export const TRAZOS: Record<NombreIcono, ReactNode> = {
     <>
       <circle cx="12" cy="12" r="8.5" />
       <path d="M3.5 12h17M12 3.5c2.4 2.5 3.4 5.3 3.4 8.5s-1 6-3.4 8.5c-2.4-2.5-3.4-5.3-3.4-8.5s1-6 3.4-8.5z" />
+    </>
+  ),
+  menu: (
+    <>
+      <path d="M4 7h16M4 12h16M4 17h16" />
     </>
   ),
   campana: (

@@ -116,7 +116,7 @@ export function PanelNovedades({
         <section
           id={idPanel}
           aria-label="Novedades"
-          className="absolute right-0 z-20 mt-2 w-[min(92vw,22rem)] overflow-hidden rounded-bloque border-2 border-texto bg-superficie"
+          className="fixed inset-x-3 top-16 z-40 md:absolute md:inset-x-auto md:top-auto md:right-0 md:z-20 md:mt-2 md:w-[min(92vw,22rem)] overflow-hidden rounded-bloque border-2 border-texto bg-superficie"
         >
           <header className="border-b border-borde px-4 py-3">
             <h2 className="font-display text-lg font-extrabold text-texto">
