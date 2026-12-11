@@ -40,7 +40,7 @@ export function TarjetaPendiente({ carrera }: { carrera: Carrera }) {
         </form>
         <Link
           href={`/pendientes/${carrera.id}/editar`}
-          className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-primario focus-visible:outline-2 focus-visible:outline-foco"
+          className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-texto underline decoration-primario decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-foco"
         >
           Editar
         </Link>

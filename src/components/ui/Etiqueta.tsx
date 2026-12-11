@@ -4,7 +4,7 @@ type Tono = "neutro" | "primario" | "alerta" | "voy" | "no-voy" | "tal-vez";
 
 const TONOS: Record<Tono, string> = {
   neutro: "bg-superficie-alt text-texto-suave",
-  primario: "bg-primario-suave text-primario",
+  primario: "bg-primario text-primario-texto",
   alerta: "bg-tal-vez-fondo text-tal-vez",
   voy: "bg-voy-fondo text-voy",
   "no-voy": "bg-no-voy-fondo text-no-voy",

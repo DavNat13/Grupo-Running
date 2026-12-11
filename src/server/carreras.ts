@@ -1,5 +1,6 @@
 import "server-only";
 import type { Carrera } from "@/domain/carreras";
+import type { Novedad } from "@/domain/novedades";
 import { clienteServidor } from "@/server/supabase";
 
 const COLUMNAS =
@@ -24,6 +25,21 @@ export async function carrerasAprobadas(
     throw new Error("No se pudieron leer las carreras.");
   }
   return (data ?? []) as Carrera[];
+}
+
+// Carreras aprobadas o pendientes que cambiaron en los últimos días, para el panel de novedades.
+export async function novedadesDesde(desdeIso: string): Promise<Novedad[]> {
+  const { data, error } = await clienteServidor()
+    .from("carreras")
+    .select("id, nombre, fecha, estado, actualizado_en")
+    .in("estado", ["aprobada", "pendiente"])
+    .gte("actualizado_en", desdeIso)
+    .order("actualizado_en", { ascending: false })
+    .limit(30);
+  if (error !== null) {
+    throw new Error("No se pudieron leer las novedades.");
+  }
+  return (data ?? []) as Novedad[];
 }
 
 // Carrera aprobada por id. Un id con formato inválido no llega a la base.
