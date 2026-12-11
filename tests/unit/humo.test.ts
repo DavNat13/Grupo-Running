@@ -1,12 +1,9 @@
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import PaginaInicio from "../../src/app/page";
+import { normalizarUsuario } from "../../src/domain/usuarios";
 
-describe("página raíz", () => {
-  it("muestra un texto neutro", () => {
-    const html = renderToStaticMarkup(PaginaInicio());
-
-    expect(html).toContain("Grupo Running");
+describe("prueba de humo del dominio", () => {
+  it("normaliza un nombre de usuario", () => {
+    expect(normalizarUsuario("  Jose31 ")).toBe("jose31");
   });
 });

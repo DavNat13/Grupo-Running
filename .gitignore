@@ -9,3 +9,6 @@ next-env.d.ts
 playwright-report/
 test-results/
 blob-report/
+
+# Estado local de la CLI de Supabase.
+supabase/.temp/

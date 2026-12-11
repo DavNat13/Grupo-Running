@@ -2,6 +2,13 @@
 
 Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisión y motivo. Las entradas nuevas van arriba.
 
+## 2026-12-12
+
+- **F2 acceso:** entrada por nombre de usuario validado con zod y contrastado con la tabla `personas`. Sesión firmada con HS256 (jose) en cookie `gr_sesion`: httpOnly, SameSite=Lax, Secure en producción, 30 días. `SESSION_SECRET` solo en `.env.local` y en las variables del servidor; mínimo 32 caracteres.
+- **Límite de intentos:** 5 intentos por IP cada 15 minutos. Limitación conocida: el contador vive en memoria del servidor; con varias instancias en Vercel el límite no es compartido. Se corrige con una tabla en la base en una fase posterior.
+- **Revisión de seguridad F2:** clave secreta fuera del paquete del navegador (0 coincidencias); sin `dangerouslySetInnerHTML`; sin SQL crudo; todos los módulos de servidor con `server-only`. Mensajes de error genéricos para no revelar qué usuarios existen.
+- **Entorno:** `.env.local` sin BOM y con `SESSION_SECRET` generada en el servidor; `supabase/.temp/` excluido de Git y de Prettier.
+
 ## 2026-12-11
 
 - **Revisión de seguridad de fase 1 (cierre):** prueba de RLS en `main`: 8 de 8 pruebas pasan. `anon` y `authenticated` no tienen permisos de tabla en `public`. RLS activo en las tablas. Secretos: ningún valor de clave en el repositorio ni en su historial. Pendiente de la fase 2: consultas parametrizadas, cookies seguras y límite de intentos. Hallazgos: `link` sin restricción en la base y falta de valores por defecto. Corregidos en `0006_endurece_restricciones.sql`.
