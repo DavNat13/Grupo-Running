@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const titulos = Archivo({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const cuerpo = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex",
   display: "swap",
 });
 
@@ -19,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function DisposicionRaiz({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-CL" className={jakarta.variable}>
+    <html lang="es-CL" className={`${titulos.variable} ${cuerpo.variable}`}>
       <body className="font-sans text-16 text-texto antialiased">
         {children}
       </body>

@@ -34,7 +34,7 @@ export function Calendario({ mes, conteoPorDia, diaSeleccionado, hoy }: Props) {
   return (
     <section
       aria-labelledby="titulo-calendario"
-      className="rounded-bloque border border-borde bg-superficie p-4 shadow-sm"
+      className="border-2 border-texto bg-superficie p-4"
     >
       <div className="flex items-center justify-between gap-3">
         <Link
@@ -63,7 +63,7 @@ export function Calendario({ mes, conteoPorDia, diaSeleccionado, hoy }: Props) {
         {DIAS_SEMANA.map((nombre) => (
           <li
             key={nombre}
-            className="pb-1 text-center text-xs font-semibold uppercase text-texto-suave"
+            className="pb-1 text-center text-xs font-semibold text-texto-suave"
           >
             {nombre}
           </li>
@@ -85,7 +85,7 @@ export function Calendario({ mes, conteoPorDia, diaSeleccionado, hoy }: Props) {
           const esHoy = celda.fecha === hoy;
           const seleccionado = celda.fecha === diaSeleccionado;
           const base = `flex min-h-12 flex-col items-center justify-center rounded-control text-sm max-sm:min-h-11 ${
-            esHoy ? "ring-1 ring-primario" : ""
+            esHoy ? "ring-2 ring-texto" : ""
           }`;
 
           if (cantidad === 0) {
@@ -107,8 +107,8 @@ export function Calendario({ mes, conteoPorDia, diaSeleccionado, hoy }: Props) {
                 aria-current={seleccionado ? "date" : undefined}
                 className={`${base} w-full font-semibold focus-visible:outline-2 focus-visible:outline-foco ${
                   seleccionado
-                    ? "bg-primario text-primario-texto"
-                    : "bg-primario-suave text-texto"
+                    ? "bg-texto text-superficie"
+                    : "bg-primario-suave text-texto hover:bg-primario"
                 }`}
               >
                 <span>{celda.dia}</span>
