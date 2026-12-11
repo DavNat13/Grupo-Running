@@ -34,7 +34,7 @@ jobs:
       - name: Enlazar proyecto
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Mostrar cambios pendientes sin aplicarlos
-        run: supabase db push --dry-run
+        run: supabase db push --dry-run --remote
 
   aplicar:
     name: Aplicar migraciones en produccion
@@ -53,4 +53,4 @@ jobs:
       - name: Enlazar proyecto
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Aplicar migraciones pendientes
-        run: supabase db push
+        run: supabase db push --remote
