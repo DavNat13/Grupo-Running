@@ -100,6 +100,8 @@ export function parsearEvento(
 
   const edicion = /Edición:\s*(\d{1,3})/i.exec(texto)?.[1];
   const gratis = /\bgratis\b/i.test(texto);
+  const conPrecio = /\$\s?\d/.test(texto);
+  const costo = gratis ? "gratis" : conPrecio ? "paga" : "por_confirmar";
 
   const valida = esquemaCarrera.safeParse({
     nombre,
@@ -107,8 +109,8 @@ export function parsearEvento(
     distancia: distanciasDe(nombre),
     fecha: iso,
     lugar,
-    costo_tipo: gratis ? "gratis" : "paga",
-    monto: gratis ? undefined : "Consultar valores",
+    costo_tipo: costo,
+    monto: costo === "paga" ? "Consultar valores" : undefined,
     link: `https://corre.cl/evento/${id}`,
     fuente: "corre.cl",
   });

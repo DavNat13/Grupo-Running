@@ -2,7 +2,7 @@
 
 export type EstadoCarrera = "pendiente" | "aprobada" | "rechazada";
 export type OrigenCarrera = "manual" | "bot" | "texto";
-export type TipoCosto = "gratis" | "paga";
+export type TipoCosto = "gratis" | "paga" | "por_confirmar";
 
 export type Carrera = {
   id: string;
@@ -67,6 +67,7 @@ export function textoCosto(
   carrera: Pick<Carrera, "costo_tipo" | "monto">,
 ): string {
   if (carrera.costo_tipo === "gratis") return "Gratis";
+  if (carrera.costo_tipo === "por_confirmar") return "Costo por confirmar";
   return carrera.monto ? `Paga · ${carrera.monto}` : "Paga · Por confirmar";
 }
 

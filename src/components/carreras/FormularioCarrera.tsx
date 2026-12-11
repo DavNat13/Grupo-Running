@@ -148,10 +148,11 @@ export function FormularioCarrera({
           id="costo_tipo"
           name="costo_tipo"
           required
-          defaultValue={valores.costo_tipo ?? "paga"}
+          defaultValue={valores.costo_tipo ?? "por_confirmar"}
           className={CLASE_CAMPO}
         >
           <option value="gratis">Gratis</option>
+          <option value="por_confirmar">Por confirmar</option>
           <option value="paga">Paga</option>
         </select>
       </Campo>

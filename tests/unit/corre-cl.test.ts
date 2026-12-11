@@ -36,7 +36,19 @@ describe("página de evento", () => {
     expect(carrera?.edicion).toBe("Edición 3");
     expect(carrera?.fuente).toBe("corre.cl");
     expect(carrera?.link).toBe("https://corre.cl/evento/12247");
+    expect(carrera?.costo_tipo).toBe("por_confirmar");
+  });
+
+  it("marca paga cuando la página muestra un precio", () => {
+    const html = pagina(
+      "Newen Trail Kallfuko",
+      "Domingo 13 de diciembre 2026",
+      "Puerto Montt Cerro Tepual",
+      "$15.000",
+    );
+    const carrera = parsearEvento(html, "12247", HOY);
     expect(carrera?.costo_tipo).toBe("paga");
+    expect(carrera?.monto).toBe("Consultar valores");
   });
 
   it("descarta eventos fuera de la región de Los Lagos", () => {

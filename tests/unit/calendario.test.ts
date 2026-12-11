@@ -59,6 +59,9 @@ describe("presentación de carreras", () => {
 
   it("indica costo gratis o paga con monto por confirmar", () => {
     expect(textoCosto({ costo_tipo: "gratis", monto: null })).toBe("Gratis");
+    expect(textoCosto({ costo_tipo: "por_confirmar", monto: null })).toBe(
+      "Costo por confirmar",
+    );
     expect(textoCosto({ costo_tipo: "paga", monto: null })).toBe(
       "Paga · Por confirmar",
     );

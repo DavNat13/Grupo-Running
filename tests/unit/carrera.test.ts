@@ -1,4 +1,4 @@
-﻿import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
@@ -81,5 +81,14 @@ describe("huella de carrera", () => {
     expect(huellaCarrera("corre.cl", "Ulmos", "2027-02-14")).not.toBe(
       huellaCarrera("corre.cl", "Ulmos", "2027-02-15"),
     );
+  });
+});
+
+describe("costo por confirmar", () => {
+  it("acepta el estado por_confirmar", () => {
+    expect(
+      esquemaCarrera.safeParse({ ...VALIDA, costo_tipo: "por_confirmar" })
+        .success,
+    ).toBe(true);
   });
 });

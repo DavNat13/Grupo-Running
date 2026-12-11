@@ -1,6 +1,6 @@
 import { costoPermitido, type PropuestaCarrera } from "@/schemas/propuesta";
 
-// Convierte la propuesta del modelo en valores de formulario. Costo solo gratis o paga; lo demás queda vacío.
+// Convierte la propuesta del modelo en valores de formulario. Costo solo gratis, paga o por confirmar; lo demás queda vacío.
 export function valoresDesde(
   propuesta: PropuestaCarrera,
 ): Record<string, string> {

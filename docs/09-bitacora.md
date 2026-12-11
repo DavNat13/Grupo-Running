@@ -85,3 +85,10 @@ Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisió
 - **Código anterior:** se eliminó el borrador en HTML y JavaScript plano. El proyecto arranca desde cero con el stack anterior.
 - **Idioma:** todo en español, incluidos los commits con formato `tipo: descripción`. Motivo: pedido de David.
 - **Pendiente de confirmar:** quién aprueba las carreras pendientes (cualquiera del grupo o una sola persona).
+
+## Costo por confirmar
+
+- Decisión: el costo de una carrera puede ser gratis, paga o por confirmar. Antes el bot marcaba como paga todo lo que no decía gratis.
+- Motivo: la página de corre.cl no siempre informa el costo; marcarlo como paga era un dato falso.
+- Cambios: migración 0007 (restricción costo_tipo), dominio, formularios, propuestas de IA, bot y filtro de la portada.
+- Regla del bot: gratis si la página dice gratis; paga si aparece un precio con signo peso; en otro caso, por confirmar.
