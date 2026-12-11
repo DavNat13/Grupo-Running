@@ -1,0 +1,56 @@
+name: Migraciones de Supabase
+
+on:
+  pull_request:
+    paths:
+      - "supabase/migrations/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/migrations/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migraciones-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    name: Revisar migraciones (dry-run)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+      - name: Enlazar proyecto
+        run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - name: Mostrar cambios pendientes sin aplicarlos
+        run: supabase db push --dry-run
+
+  aplicar:
+    name: Aplicar migraciones en produccion
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: produccion
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+      - name: Enlazar proyecto
+        run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - name: Aplicar migraciones pendientes
+        run: supabase db push
