@@ -51,6 +51,17 @@ describe("página de evento", () => {
     expect(carrera?.monto).toBe("Consultar valores");
   });
 
+  it("lee la hora del programa y deja el lugar sin el texto del programa", () => {
+    const html = pagina(
+      "Newen Trail Kallfuko",
+      "Domingo 13 de diciembre 2026",
+      "Puerto Montt Cerro Tepual Programa: 07:00 hrs. Inicio del evento 2, 6 km",
+    );
+    const carrera = parsearEvento(html, "12247", HOY);
+    expect(carrera?.hora).toBe("07:00");
+    expect(carrera?.lugar).toBe("Puerto Montt Cerro Tepual");
+  });
+
   it("descarta eventos fuera de la región de Los Lagos", () => {
     const html = pagina(
       "Sky Race Ojos del Salado",

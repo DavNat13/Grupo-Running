@@ -32,9 +32,14 @@ const CIERRES_LUGAR = [
   "Resumen",
   "Google Calendar",
   "Compartir",
+  "Programa:",
+  "Inicio del evento",
 ];
 
 export const MAX_EVENTOS = 200;
+
+// Hora de salida, por ejemplo "Programa: 07:00 hrs.". Va dentro del texto del evento.
+const PATRON_HORA = /Programa:\s*(\d{1,2}):(\d{2})\s*hrs/i;
 
 // Identificadores de evento enlazados desde la portada, sin repetir.
 export function idsDeEventos(html: string): string[] {
@@ -99,6 +104,10 @@ export function parsearEvento(
   if (!REGION_LOS_LAGOS.test(lugar)) return null;
 
   const edicion = /Edición:\s*(\d{1,3})/i.exec(texto)?.[1];
+  const horaEncontrada = PATRON_HORA.exec(texto);
+  const hora = horaEncontrada
+    ? `${(horaEncontrada[1] ?? "").padStart(2, "0")}:${horaEncontrada[2] ?? ""}`
+    : undefined;
   const gratis = /\bgratis\b/i.test(texto);
   const conPrecio = /\$\s?\d/.test(texto);
   const costo = gratis ? "gratis" : conPrecio ? "paga" : "por_confirmar";
@@ -109,6 +118,7 @@ export function parsearEvento(
     distancia: distanciasDe(nombre),
     fecha: iso,
     lugar,
+    hora,
     costo_tipo: costo,
     monto: costo === "paga" ? "Consultar valores" : undefined,
     link: `https://corre.cl/evento/${id}`,
