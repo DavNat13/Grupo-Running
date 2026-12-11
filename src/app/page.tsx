@@ -114,7 +114,7 @@ export default async function PaginaInicio({
           </div>
           <div className="flex flex-col gap-1  p-4 sm:p-5">
             <dt className="text-xs font-bold text-texto-suave">Sin tu voto</dt>
-            <dd className="text-2xl font-extrabold sm:text-3xl">
+            <dd className="inline-block border-b-4 border-primario text-2xl font-extrabold sm:text-3xl">
               {carreras.filter((c) => !votos[c.id]?.[persona.usuario]).length}
             </dd>
           </div>

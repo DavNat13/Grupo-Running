@@ -90,10 +90,7 @@ export function Calendario({ mes, conteoPorDia, diaSeleccionado, hoy }: Props) {
 
           if (cantidad === 0) {
             return (
-              <li
-                key={celda.fecha}
-                className={`${base} text-texto-suave opacity-60`}
-              >
+              <li key={celda.fecha} className={`${base} text-texto-suave`}>
                 <span>{celda.dia}</span>
               </li>
             );
