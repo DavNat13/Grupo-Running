@@ -1,13 +1,23 @@
-// Fuentes activas del bot. Solo se activa una fuente cuando su lector está validado.
+// Fuentes activas del bot. Cada una tiene su propio lector en bot/fuentes/.
 // Instagram, Facebook y TikTok quedan fuera por política (ver docs/05-seguridad.md).
-export type Fuente = { nombre: string; url: string };
+// clob.app queda fuera: sus eventos se cargan con un script y no hay un dato público que leer.
+// welcu.com y ahotu.com quedan fuera: robots.txt prohíbe el sitio (welcu) o responde 403 (ahotu).
+import type { DatosCarrera } from "../src/schemas/carrera";
+import { CORRE_CL, descubrirCorreCl } from "./fuentes/corre-cl";
+import { CRONOSCHILE, descubrirCronos } from "./fuentes/cronoschile";
+import { RUNNING_LIFE, descubrirRunningLife } from "./fuentes/running-life";
+
+export type Fuente = {
+  nombre: string;
+  url: string;
+  descubrir: (hoy: string) => Promise<DatosCarrera[]>;
+};
 
 export const FUENTES: Fuente[] = [
-  { nombre: "corre.cl", url: "https://corre.cl/" },
+  { ...CORRE_CL, descubrir: descubrirCorreCl },
+  { ...RUNNING_LIFE, descubrir: descubrirRunningLife },
+  { ...CRONOSCHILE, descubrir: descubrirCronos },
 ];
-
-// Pendientes de validar: cronoschile.cl (sus páginas no muestran la fecha del evento),
-// running.life, chocale.cl y ahotu.com.
 
 export function hostsPermitidos(): string[] {
   return FUENTES.map((fuente) => new URL(fuente.url).hostname);

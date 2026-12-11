@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { huellaCarrera } from "../src/domain/huella";
 import type { DatosCarrera } from "../src/schemas/carrera";
+import { claveNombre } from "./comun";
 
 // Acceso del bot a la base con la clave secreta. Solo escribe carreras pendientes y registros de ejecución.
 function cliente() {
@@ -40,6 +41,25 @@ export async function cerrarEjecucion(
     throw new Error("No se pudo cerrar el registro de la ejecución.");
 }
 
+// Misma carrera ya guardada desde otra fuente: mismo día y mismo nombre, o mismo enlace.
+async function existeOtraFuente(
+  db: ReturnType<typeof cliente>,
+  carrera: DatosCarrera,
+): Promise<boolean> {
+  const { data, error } = await db
+    .from("carreras")
+    .select("nombre, link")
+    .eq("fecha", carrera.fecha);
+  if (error !== null)
+    throw new Error("No se pudo revisar carreras de la misma fecha.");
+  const clave = claveNombre(carrera.nombre);
+  return (data ?? []).some(
+    (fila) =>
+      claveNombre(fila.nombre) === clave ||
+      (carrera.link !== null && fila.link === carrera.link),
+  );
+}
+
 // Guarda las carreras nuevas como pendientes. Las que ya existen (incluidas las rechazadas) no se tocan.
 export async function guardarPendientes(
   carreras: DatosCarrera[],
@@ -58,7 +78,7 @@ export async function guardarPendientes(
       .maybeSingle();
     if (previa.error !== null)
       throw new Error("No se pudo revisar una carrera existente.");
-    if (previa.data !== null) {
+    if (previa.data !== null || (await existeOtraFuente(db, carrera))) {
       existentes += 1;
       continue;
     }
