@@ -15,3 +15,4 @@ opencode.json
 
 # Configuracion local de la herramienta, no es codigo del proyecto.
 .claude/
+supabase/.temp/
