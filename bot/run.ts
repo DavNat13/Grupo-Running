@@ -1,11 +1,12 @@
-import { FUENTES, hostsPermitidos } from "./fuentes";
 import {
   cerrarEjecucion,
   guardarPendientes,
   iniciarEjecucion,
 } from "./base-datos";
-import { extraerCarreras } from "./modelo";
+import { FUENTES } from "./fuentes";
+import { idsDeEventos, parsearEvento } from "./extractores/corre-cl";
 import { leerPaginaPublica } from "./rastreo";
+import type { DatosCarrera } from "../src/schemas/carrera";
 
 // Pausa entre peticiones: un segundo como mínimo, para no sobrecargar a ningún sitio.
 const PAUSA_MS = 1_100;
@@ -14,50 +15,54 @@ function pausa(ms: number): Promise<void> {
   return new Promise((resolver) => setTimeout(resolver, ms));
 }
 
-// Ejecuta el bot una vez: lee cada fuente pública, propone carreras y las guarda como pendientes.
+function hoyIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+// Ejecuta el bot una vez: lee la portada de corre.cl, abre cada evento y guarda las carreras de la región como pendientes.
 async function ejecutar(): Promise<number> {
-  if (!process.env.DEEPSEEK_API_KEY) {
-    console.log(
-      "El bot no tiene DEEPSEEK_API_KEY: no puede leer las páginas. Nada se guardó.",
-    );
+  const fuente = FUENTES[0];
+  if (!fuente) {
+    console.log("No hay fuentes activas.");
     return 1;
   }
 
   const id = await iniciarEjecucion();
-  let fuentesOk = 0;
-  let fuentesFallidas = 0;
-  let nuevas = 0;
-
-  for (const [indice, fuente] of FUENTES.entries()) {
-    if (indice > 0) await pausa(PAUSA_MS);
-
-    const lectura = await leerPaginaPublica(fuente.url, hostsPermitidos());
-    if (!lectura.ok) {
-      fuentesFallidas += 1;
-      console.log(`[${fuente.nombre}] omitida: ${lectura.motivo}`);
-      continue;
-    }
-
-    const propuesta = await extraerCarreras(lectura.texto, fuente.nombre);
-    if (!propuesta.ok) {
-      fuentesFallidas += 1;
-      console.log(`[${fuente.nombre}] sin propuesta: ${propuesta.motivo}`);
-      continue;
-    }
-
-    const resultado = await guardarPendientes(propuesta.carreras, fuente.url);
-    fuentesOk += 1;
-    nuevas += resultado.nuevas;
-    console.log(
-      `[${fuente.nombre}] propuestas válidas: ${propuesta.carreras.length}, nuevas: ${resultado.nuevas}, ya existentes: ${resultado.existentes}, descartadas por formato: ${propuesta.descartadas}`,
-    );
+  const portada = await leerPaginaPublica(fuente.url, [
+    new URL(fuente.url).hostname,
+  ]);
+  // Las demás fuentes de docs/12-bot-busqueda.md quedan fuera hasta validarse.
+  if (!portada.ok) {
+    await cerrarEjecucion(id, { fuentesOk: 0, fuentesFallidas: 1, nuevas: 0 });
+    console.log(`[${fuente.nombre}] portada omitida: ${portada.motivo}`);
+    return 1;
   }
 
-  await cerrarEjecucion(id, { fuentesOk, fuentesFallidas, nuevas });
+  const hosts = [new URL(fuente.url).hostname];
+  const carreras: DatosCarrera[] = [];
+  let eventosLeidos = 0;
+  for (const eventoId of idsDeEventos(portada.html)) {
+    await pausa(PAUSA_MS);
+    const lectura = await leerPaginaPublica(
+      `https://corre.cl/evento/${eventoId}`,
+      hosts,
+    );
+    if (!lectura.ok) continue;
+    eventosLeidos += 1;
+    const carrera = parsearEvento(lectura.html, eventoId, hoyIso());
+    if (carrera) carreras.push(carrera);
+  }
+
+  const resultado = await guardarPendientes(carreras, fuente.url);
+  await cerrarEjecucion(id, {
+    fuentesOk: 1,
+    fuentesFallidas: 0,
+    nuevas: resultado.nuevas,
+  });
   console.log(
-    `Ejecución terminada. Fuentes correctas: ${fuentesOk}, fallidas: ${fuentesFallidas}, nuevas pendientes: ${nuevas}.`,
+    `[${fuente.nombre}] eventos leídos: ${eventosLeidos}, de la región y futuros: ${carreras.length}, nuevas pendientes: ${resultado.nuevas}, ya existentes: ${resultado.existentes}.`,
   );
-  return fuentesOk === 0 ? 1 : 0;
+  return 0;
 }
 
 ejecutar()
@@ -65,7 +70,7 @@ ejecutar()
     process.exitCode = codigo;
   })
   .catch(() => {
-    // Sin detalles de error: podrían contener datos de conexión. El registro queda en la base.
+    // Sin detalles de error: podrían contener datos de conexión.
     console.log("La ejecución del bot terminó con un error interno.");
     process.exitCode = 1;
   });
