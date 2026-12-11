@@ -28,13 +28,13 @@ export function TarjetaCarrera({ carrera, personas, votos, miVoto }: Props) {
     <article className="grid grid-cols-[84px_minmax(0,1fr)] overflow-hidden rounded-tarjeta bg-superficie shadow-suave ring-1 ring-borde max-sm:grid-cols-[68px_minmax(0,1fr)]">
       <aside
         aria-hidden="true"
-        className="flex flex-col items-center justify-between gap-2 bg-texto py-5 text-superficie max-sm:py-4"
+        className="flex flex-col items-center justify-between gap-2 bg-tinta py-5 text-tinta-texto max-sm:py-4"
       >
         <span className="font-display text-5xl leading-none font-extrabold text-acento max-sm:text-4xl">
           {dia}
         </span>
         <span className="text-sm font-semibold">{mesCorto(carrera.fecha)}</span>
-        <span className="text-xs text-superficie/70">{diaSemana}</span>
+        <span className="text-xs text-tinta-texto/70">{diaSemana}</span>
       </aside>
 
       <div className="relative min-w-0 border-l-2 border-dashed border-borde p-5 max-sm:p-4">
