@@ -38,6 +38,11 @@ export default async function PaginaLogin() {
           <h1 className="font-display text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-6xl">
             Carreras del grupo
           </h1>
+
+          <p className="max-w-md text-sm text-texto-suave">
+            Revisa las carreras aprobadas, vota tu asistencia y decide cuáles
+            son para el grupo.
+          </p>
           <ul className="grid gap-3 text-sm text-texto">
             {BENEFICIOS.map((beneficio) => (
               <li key={beneficio.texto} className="flex items-center gap-3">
