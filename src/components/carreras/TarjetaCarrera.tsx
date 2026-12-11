@@ -42,22 +42,22 @@ export function TarjetaCarrera({ carrera, personas, votos, miVoto }: Props) {
           <h3 className="font-display text-xl leading-tight font-bold text-texto [overflow-wrap:anywhere]">
             {carrera.nombre}
           </h3>
-          <span className="rounded-control bg-primario px-2.5 py-1 text-sm font-semibold text-primario-texto">
+          <span className="rounded-control border-2 border-texto px-2.5 py-1 text-sm font-bold text-texto">
             {carrera.distancia}
           </span>
         </div>
 
         <dl className="mt-4 grid gap-2 text-sm text-texto-suave">
           <div className="flex items-center gap-2">
-            <Icono nombre="pin" className="text-primario-fuerte" />
+            <Icono nombre="pin" className="text-texto-suave" />
             <dd className="text-texto">{carrera.lugar}</dd>
           </div>
           <div className="flex items-center gap-2">
-            <Icono nombre="reloj" className="text-primario-fuerte" />
+            <Icono nombre="reloj" className="text-texto-suave" />
             <dd className="text-texto">{textoHora(carrera.hora)}</dd>
           </div>
           <div className="flex items-center gap-2">
-            <Icono nombre="etiqueta" className="text-primario-fuerte" />
+            <Icono nombre="etiqueta" className="text-texto-suave" />
             <dd className="text-texto">{textoCosto(carrera)}</dd>
           </div>
         </dl>
@@ -72,7 +72,7 @@ export function TarjetaCarrera({ carrera, personas, votos, miVoto }: Props) {
         <div className="mt-4 flex justify-end">
           <Link
             href={`/carreras/${carrera.id}`}
-            className="inline-flex min-h-11 items-center gap-1 rounded-control px-3 text-sm font-semibold text-texto underline decoration-primario decoration-2 underline-offset-4 hover:bg-primario-suave focus-visible:outline-2 focus-visible:outline-foco"
+            className="inline-flex min-h-11 items-center gap-1 rounded-control px-3 text-sm font-semibold text-texto underline decoration-acento decoration-2 underline-offset-4 hover:bg-primario-suave focus-visible:outline-2 focus-visible:outline-foco"
           >
             Ver detalle
           </Link>
