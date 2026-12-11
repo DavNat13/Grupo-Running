@@ -22,7 +22,11 @@ export type NombreIcono =
   | "mas"
   | "campana"
   | "sol"
-  | "luna";
+  | "luna"
+  | "ojo"
+  | "lapiz"
+  | "moneda"
+  | "globo";
 
 export const TRAZOS: Record<NombreIcono, ReactNode> = {
   correr: (
@@ -114,6 +118,30 @@ export const TRAZOS: Record<NombreIcono, ReactNode> = {
     </>
   ),
   luna: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />,
+  ojo: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  lapiz: (
+    <>
+      <path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z" />
+      <path d="M13.5 7l3 3" />
+    </>
+  ),
+  moneda: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M14.5 9.2c-.4-.9-1.3-1.4-2.5-1.4-1.5 0-2.5.8-2.5 1.9 0 2.6 5 1.3 5 3.9 0 1.1-1 2-2.5 2-1.3 0-2.2-.6-2.6-1.5M12 6.2v1.6M12 16.2v1.6" />
+    </>
+  ),
+  globo: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17M12 3.5c2.4 2.5 3.4 5.3 3.4 8.5s-1 6-3.4 8.5c-2.4-2.5-3.4-5.3-3.4-8.5s1-6 3.4-8.5z" />
+    </>
+  ),
   campana: (
     <>
       <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
