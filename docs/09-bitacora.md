@@ -4,6 +4,8 @@ Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisió
 
 ## 2026-12-11
 
+- **Revisión de seguridad de fase 1 (cierre):** prueba de RLS en `main`: 8 de 8 pruebas pasan. `anon` y `authenticated` no tienen permisos de tabla en `public`. RLS activo en las tablas. Secretos: ningún valor de clave en el repositorio ni en su historial. Pendiente de la fase 2: consultas parametrizadas, cookies seguras y límite de intentos. Hallazgos: `link` sin restricción en la base y falta de valores por defecto. Corregidos en `0006_endurece_restricciones.sql`.
+
 - **F1-05 prueba de RLS:** `tests/db/politicas.test.ts` con `npm run test:db` y configuración propia en `vitest.db.config.ts`. Incluye un control positivo con la clave secreta (5 personas visibles); si falla, las pruebas de RLS no prueban nada. Las pruebas usan la URL de `.env.local`.
 - **Incidencia F1-05:** el host de `NEXT_PUBLIC_SUPABASE_URL` no resuelve en DNS (`ENOTFOUND`). El control falla por red o URL incorrecta, no por RLS. Resuelto: el proyecto de Supabase estaba pausado y al reactivarse la URL resolvió. Tras aplicar las migraciones 0001 a 0005, las 8 pruebas de `test:db` pasan.
 - **Corrección de entorno:** `.env.local` tenía un BOM UTF-8 al inicio que impedía leer la primera variable. Se quitó sin cambiar valores.
