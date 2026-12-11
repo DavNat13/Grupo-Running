@@ -1,5 +1,5 @@
 import "server-only";
-import type { VotoTexto } from "@/domain/votos";
+import { agruparVotos, type VotoTexto } from "@/domain/votos";
 import { clienteServidor } from "@/server/supabase";
 
 export type VotosPorCarrera = Record<string, Record<string, VotoTexto>>;
@@ -16,14 +16,25 @@ export async function votosDeCarreras(
   if (error !== null) {
     throw new Error("No se pudieron leer los votos.");
   }
+  return agruparVotos(data ?? []);
+}
 
-  const resultado: VotosPorCarrera = {};
-  for (const fila of data ?? []) {
-    const porPersona = resultado[fila.carrera_id] ?? {};
-    porPersona[fila.usuario] = fila.voto as VotoTexto;
-    resultado[fila.carrera_id] = porPersona;
+// Votos de las carreras aprobadas entre dos fechas, en una sola consulta.
+// Así la portada no tiene que esperar a la lista de carreras para pedir los votos.
+export async function votosDelRango(
+  desde: string,
+  hasta: string,
+): Promise<VotosPorCarrera> {
+  const { data, error } = await clienteServidor()
+    .from("votos")
+    .select("carrera_id, usuario, voto, carreras!inner(estado, fecha)")
+    .eq("carreras.estado", "aprobada")
+    .gte("carreras.fecha", desde)
+    .lte("carreras.fecha", hasta);
+  if (error !== null) {
+    throw new Error("No se pudieron leer los votos.");
   }
-  return resultado;
+  return agruparVotos(data ?? []);
 }
 
 // Voto actual de una persona en una carrera, o null si no ha votado.
