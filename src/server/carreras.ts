@@ -31,7 +31,7 @@ export async function carrerasAprobadas(
 export async function novedadesDesde(desdeIso: string): Promise<Novedad[]> {
   const { data, error } = await clienteServidor()
     .from("carreras")
-    .select("id, nombre, fecha, estado, actualizado_en")
+    .select("id, nombre, fecha, lugar, estado, actualizado_en")
     .in("estado", ["aprobada", "pendiente"])
     .gte("actualizado_en", desdeIso)
     .order("actualizado_en", { ascending: false })

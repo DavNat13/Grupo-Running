@@ -90,7 +90,7 @@ export default async function PaginaInicio({
             <nav aria-label="Acciones" className="flex flex-wrap gap-2">
               <Link
                 href="/nueva"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control bg-acento px-4 text-sm font-bold text-acento-texto shadow-suave transition-all duration-200 hover:-translate-y-px hover:shadow-media focus-visible:outline-2 focus-visible:outline-foco active:scale-95"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control border-2 border-tinta bg-acento px-4 text-sm font-bold text-acento-texto transition-all duration-200 focus-visible:outline-2 focus-visible:outline-foco active:scale-95"
               >
                 <Icono nombre="mas" />
                 Cargar carrera
@@ -140,7 +140,7 @@ export default async function PaginaInicio({
             {diaSeleccionado ? (
               <a
                 href={`/?mes=${prefijo}`}
-                className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-texto underline decoration-primario decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-foco"
+                className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-texto underline decoration-acento decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-foco"
               >
                 Ver todo el mes
               </a>

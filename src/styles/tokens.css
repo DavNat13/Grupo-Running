@@ -1,20 +1,21 @@
 /* Tokens de diseño de Grupo Running.
-   Paleta: amarillo #ffe556, celeste #00bcf0 y gris carbón #303539.
+   Familia de colores: gris carbón #303539, amarillo #ffe556 y celeste #00bcf0.
+   Modo oscuro (predeterminado) y modo claro, elegidos con data-theme en <html>.
    Única fuente de color, espacio, radio, sombra y tipografía. */
 
+/* Modo oscuro: lienzo carbón */
 :root,
-[data-theme="light"] {
+:root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Lienzo carbón: fusión de los tres colores de la marca */
   --gr-fondo: #2b3035;
   --gr-superficie: #353c42;
   --gr-superficie-alt: #3f474e;
   --gr-texto: #f5f7f8;
-  --gr-texto-suave: #b8c2ca;
+  --gr-texto-suave: #c4ccd3;
   --gr-borde: #4a535b;
   --gr-borde-fuerte: #6b757e;
-  --gr-tinta: #303539;
+  --gr-tinta: #1f2327;
   --gr-tinta-texto: #ffffff;
   --gr-primario: #00bcf0;
   --gr-primario-fuerte: #3fd0ff;
@@ -29,12 +30,51 @@
   --gr-no-voy-fondo: #4a2a26;
   --gr-tal-vez: #ffe556;
   --gr-tal-vez-fondo: #4d4515;
-  --gr-sin-votar: #b8c2ca;
+  --gr-sin-votar: #c4ccd3;
   --gr-sin-votar-fondo: #3f474e;
   --gr-foco: #ffe556;
   --gr-peligro: #ff8a7a;
   --gr-exito: #00bcf0;
+  --gr-sombra-suave: 0 3px 0 rgb(0 0 0 / 0.35);
+  --gr-sombra-media: 0 6px 0 rgb(0 0 0 / 0.4);
+}
 
+/* Modo claro: papel blanco con tinta carbón y los mismos acentos */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --gr-fondo: #f5f6f4;
+  --gr-superficie: #ffffff;
+  --gr-superficie-alt: #eceeec;
+  --gr-texto: #303539;
+  --gr-texto-suave: #545c63;
+  --gr-borde: #d6dadd;
+  --gr-borde-fuerte: #8e979e;
+  --gr-tinta: #1f2327;
+  --gr-tinta-texto: #ffffff;
+  --gr-primario: #00bcf0;
+  --gr-primario-fuerte: #00759b;
+  --gr-primario-texto: #303539;
+  --gr-primario-suave: #d6f4fc;
+  --gr-acento: #ffe556;
+  --gr-acento-texto: #303539;
+  --gr-acento-suave: #fff5bf;
+  --gr-voy: #00648a;
+  --gr-voy-fondo: #d6f4fc;
+  --gr-no-voy: #a3261d;
+  --gr-no-voy-fondo: #fbe6e3;
+  --gr-tal-vez: #6b4a00;
+  --gr-tal-vez-fondo: #fff1b8;
+  --gr-sin-votar: #545c63;
+  --gr-sin-votar-fondo: #eceeec;
+  --gr-foco: #00759b;
+  --gr-peligro: #a3261d;
+  --gr-exito: #00648a;
+  --gr-sombra-suave: 0 3px 0 rgb(48 53 57 / 0.12);
+  --gr-sombra-media: 0 6px 0 rgb(48 53 57 / 0.16);
+}
+
+:root {
   /* Espacio */
   --gr-espacio-base: 4px;
   --gr-espacio-1: 4px;
@@ -48,10 +88,6 @@
   --gr-radio-bloque: 4px;
   --gr-radio-tarjeta: 6px;
   --gr-radio-pastilla: 9999px;
-
-  /* Sombra: bloque duro sin halo */
-  --gr-sombra-suave: 0 3px 0 rgb(0 0 0 / 0.35);
-  --gr-sombra-media: 0 6px 0 rgb(0 0 0 / 0.4);
 
   /* Tipografía */
   --gr-fuente-titulo: var(--font-archivo), "Arial Narrow", sans-serif;
@@ -68,33 +104,4 @@
   --gr-peso-subtitulo: 700;
   --gr-interlineado-normal: 1.55;
   --gr-interlineado-titulo: 1.05;
-}
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --gr-fondo: #1b1f22;
-  --gr-superficie: #262b2f;
-  --gr-superficie-alt: #30363b;
-  --gr-texto: #f1f4f6;
-  --gr-texto-suave: #b5bec5;
-  --gr-borde: #3a4248;
-  --gr-borde-fuerte: #515b63;
-  --gr-primario: #00bcf0;
-  --gr-primario-fuerte: #35d0ff;
-  --gr-primario-texto: #1b1f22;
-  --gr-primario-suave: #103642;
-  --gr-acento: #ffe556;
-  --gr-acento-texto: #1b1f22;
-  --gr-acento-suave: #4a4212;
-  --gr-voy: #6fdba3;
-  --gr-voy-fondo: #173425;
-  --gr-no-voy: #ff9b93;
-  --gr-no-voy-fondo: #3c211e;
-  --gr-tal-vez: #ffe556;
-  --gr-tal-vez-fondo: #3d3614;
-  --gr-sin-votar: #b5bec5;
-  --gr-sin-votar-fondo: #30363b;
-  --gr-foco: #35d0ff;
-  --gr-peligro: #ff9b93;
-  --gr-exito: #6fdba3;
 }

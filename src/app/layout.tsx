@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Sans } from "next/font/google";
+import { cookies } from "next/headers";
 import type { ReactNode } from "react";
+import { atributoTema, NOMBRE_COOKIE_TEMA, temaDesde } from "@/domain/tema";
 
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
@@ -24,9 +26,20 @@ export const metadata: Metadata = {
     "Calendario de carreras de Puerto Montt y alrededores, con votación de asistencia.",
 };
 
-export default function DisposicionRaiz({ children }: { children: ReactNode }) {
+// El tema se lee en el servidor para que la página llegue ya pintada, sin parpadeo.
+export default async function DisposicionRaiz({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const tema = temaDesde((await cookies()).get(NOMBRE_COOKIE_TEMA)?.value);
+
   return (
-    <html lang="es-CL" className={`${titulos.variable} ${cuerpo.variable}`}>
+    <html
+      lang="es-CL"
+      data-theme={atributoTema(tema)}
+      className={`${titulos.variable} ${cuerpo.variable}`}
+    >
       <body className="font-sans text-16 text-texto antialiased">
         {children}
       </body>
