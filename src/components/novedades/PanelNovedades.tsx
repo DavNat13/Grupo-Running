@@ -1,39 +1,19 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
 import { Icono } from "@/components/icons/Icono";
 import { fechaCorta } from "@/domain/carreras";
 import {
-  coincideCiudades,
   esNueva,
   esSocialRun,
   textoEstado,
   type Novedad,
 } from "@/domain/novedades";
-import {
-  FiltroCiudades,
-  useCiudadesElegidas,
-} from "@/components/novedades/FiltroCiudades";
 
 const CLAVE_ULTIMA_VISTA = "gr_novedades_vistas";
-const EVENTO_CAMBIO = "gr-novedades-cambio";
 
-// Lee la última visita del navegador. Se notifica con un evento propio cuando cambia.
-function suscribirse(avisar: () => void): () => void {
-  window.addEventListener(EVENTO_CAMBIO, avisar);
-  window.addEventListener("storage", avisar);
-  return () => {
-    window.removeEventListener(EVENTO_CAMBIO, avisar);
-    window.removeEventListener("storage", avisar);
-  };
-}
-
+// Lee la última visita del navegador. Solo se llama después de montar, nunca en el servidor.
 function leerUltimaVista(): string | null {
   try {
     return window.localStorage.getItem(CLAVE_ULTIMA_VISTA);
@@ -41,29 +21,25 @@ function leerUltimaVista(): string | null {
     return null;
   }
 }
-
-function ningunaVista(): null {
-  return null;
-}
-
-// Campana de novedades: cuenta lo que cambió desde la última vez que se abrió el panel.
-export function PanelNovedades({ novedades: todas }: { novedades: Novedad[] }) {
-  const [elegidas] = useCiudadesElegidas();
-  const novedades = todas.filter((novedad) =>
-    coincideCiudades(novedad.lugar, elegidas),
-  );
+// Campana de novedades: resumen por ciudad y lista de lo que cambió desde la última apertura.
+export function PanelNovedades({
+  novedades,
+  conteoCiudades,
+}: {
+  novedades: Novedad[];
+  conteoCiudades: Record<string, number>;
+}) {
   const [abierto, setAbierto] = useState(false);
   const [vistasAlAbrir, setVistasAlAbrir] = useState<string | null>(null);
-  const ultimaVista = useSyncExternalStore(
-    suscribirse,
-    leerUltimaVista,
-    ningunaVista,
-  );
-  const cargado = useSyncExternalStore(
-    () => () => undefined,
-    () => true,
-    () => false,
-  );
+  const [ultimaVista, setUltimaVista] = useState<string | null>(null);
+  const [cargado, setCargado] = useState(false);
+
+  // Después de montar se lee la última visita, así servidor y cliente pintan lo mismo.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lectura unica tras el montaje
+    setUltimaVista(leerUltimaVista());
+    setCargado(true);
+  }, []);
   const raiz = useRef<HTMLDivElement>(null);
   const idPanel = useId();
 
@@ -90,19 +66,24 @@ export function PanelNovedades({ novedades: todas }: { novedades: Novedad[] }) {
       )
     : [];
   const referencia = vistasAlAbrir ?? ultimaVista;
+  const ciudades = Object.entries(conteoCiudades)
+    .filter(([, cantidad]) => cantidad > 0)
+    .sort(([, a], [, b]) => b - a);
 
   function alternar() {
     const siguiente = !abierto;
     setAbierto(siguiente);
     if (siguiente) {
       setVistasAlAbrir(ultimaVista);
-      const ahora = new Date().toISOString();
       try {
-        window.localStorage.setItem(CLAVE_ULTIMA_VISTA, ahora);
+        window.localStorage.setItem(
+          CLAVE_ULTIMA_VISTA,
+          new Date().toISOString(),
+        );
       } catch {
-        // Sin almacenamiento disponible, el contador simplemente no se reinicia.
+        // Sin almacenamiento, el contador simplemente no se reinicia.
       }
-      window.dispatchEvent(new Event(EVENTO_CAMBIO));
+      setUltimaVista(new Date().toISOString());
     }
   }
 
@@ -116,11 +97,11 @@ export function PanelNovedades({ novedades: todas }: { novedades: Novedad[] }) {
         aria-label={
           nuevas.length > 0 ? `Novedades: ${nuevas.length} nuevas` : "Novedades"
         }
-        className="relative grid size-11 place-items-center rounded-control border border-borde bg-superficie text-texto transition-all duration-200 hover:-translate-y-px hover:shadow-suave focus-visible:outline-2 focus-visible:outline-foco active:scale-95"
+        className="relative grid size-11 place-items-center rounded-control border-2 border-tinta-texto/40 text-tinta-texto transition-colors hover:bg-tinta-texto/10 focus-visible:outline-2 focus-visible:outline-foco"
       >
         <Icono nombre="campana" />
         {nuevas.length > 0 ? (
-          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-acento px-1 text-[11px] font-bold leading-5 text-acento-texto animate-pulso">
+          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-acento px-1 text-[11px] font-bold leading-5 text-acento-texto">
             {nuevas.length}
           </span>
         ) : null}
@@ -130,43 +111,53 @@ export function PanelNovedades({ novedades: todas }: { novedades: Novedad[] }) {
         <section
           id={idPanel}
           aria-label="Novedades"
-          className="absolute right-0 z-20 mt-2 w-[min(92vw,22rem)] animate-aparecer overflow-hidden rounded-bloque border border-borde bg-superficie shadow-media"
+          className="absolute right-0 z-20 mt-2 w-[min(92vw,22rem)] overflow-hidden rounded-bloque border-2 border-texto bg-superficie"
         >
-          <header className="flex items-center justify-between border-b border-borde px-4 py-3">
-            <h2 className="text-sm font-bold text-texto">Novedades</h2>
-            <span className="text-xs text-texto-suave">Últimos 30 días</span>
+          <header className="border-b border-borde px-4 py-3">
+            <h2 className="font-display text-lg font-extrabold text-texto">
+              Por ciudad
+            </h2>
           </header>
-          <FiltroCiudades />
+          {ciudades.length === 0 ? (
+            <p className="px-4 py-4 text-sm text-texto-suave">
+              Todavía no hay carreras próximas.
+            </p>
+          ) : (
+            <ul className="divide-y divide-borde">
+              {ciudades.map(([ciudad, cantidad]) => (
+                <li key={ciudad}>
+                  <Link
+                    href={`/ciudad/${encodeURIComponent(ciudad)}`}
+                    className="flex items-center justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-acento hover:text-acento-texto focus-visible:outline-2 focus-visible:outline-foco"
+                  >
+                    <span className="font-semibold text-texto">{ciudad}</span>
+                    <span className="rounded-control bg-acento px-2 py-0.5 text-sm font-bold text-acento-texto">
+                      +{cantidad}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <header className="border-y border-borde px-4 py-3">
+            <h2 className="text-sm font-bold text-texto">
+              Novedades recientes
+            </h2>
+          </header>
           {novedades.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-texto-suave">
+            <p className="px-4 py-4 text-sm text-texto-suave">
               Todavía no hay novedades.
             </p>
           ) : (
-            <ul className="max-h-96 divide-y divide-borde overflow-y-auto">
+            <ul className="max-h-80 divide-y divide-borde overflow-y-auto">
               {novedades.map((novedad) => {
                 const esNuevaAhora = esNueva(
                   novedad.actualizado_en,
                   referencia,
                 );
                 return (
-                  <li
-                    key={novedad.id}
-                    className="flex gap-3 px-4 py-3 transition-colors hover:bg-superficie-alt"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-control ${
-                        novedad.estado === "aprobada"
-                          ? "bg-primario text-primario-texto"
-                          : "bg-acento text-acento-texto"
-                      }`}
-                    >
-                      <Icono
-                        nombre={
-                          novedad.estado === "aprobada" ? "check" : "bandeja"
-                        }
-                      />
-                    </span>
+                  <li key={novedad.id} className="flex gap-3 px-4 py-3">
                     <div className="min-w-0 flex-1">
                       <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-texto">
                         <span className="[overflow-wrap:anywhere]">

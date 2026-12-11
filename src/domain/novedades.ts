@@ -39,6 +39,7 @@ export const CIUDADES = [
   "Maullín",
   "Los Muermos",
   "Carelmapu",
+  "Santiago",
 ] as const;
 
 export type Ciudad = (typeof CIUDADES)[number];
@@ -49,16 +50,6 @@ export function ciudadDe(lugar: string): Ciudad | null {
   return (
     CIUDADES.find((ciudad) => normal.includes(ciudad.toLowerCase())) ?? null
   );
-}
-
-// Una novedad se muestra si su ciudad está entre las elegidas. Sin ciudades elegidas, se muestran todas.
-export function coincideCiudades(
-  lugar: string,
-  elegidas: readonly string[],
-): boolean {
-  if (elegidas.length === 0) return true;
-  const ciudad = ciudadDe(lugar);
-  return ciudad !== null && elegidas.includes(ciudad);
 }
 
 // Social run: carreras cuyo nombre o descripción lo indican.
