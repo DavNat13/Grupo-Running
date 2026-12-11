@@ -75,13 +75,9 @@ export default async function PaginaInicio({
       />
       <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
         <section className="relative overflow-hidden border-b-2 border-texto pb-5">
-          <div
-            className="absolute inset-y-0 right-0 w-1.5 bg-acento"
-            aria-hidden="true"
-          />
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <p className="text-sm font-semibold text-acento">
+              <p className="text-sm font-semibold text-texto-suave">
                 Hola, {persona.nombre}
               </p>
               <h1 className="font-display text-4xl leading-[0.95] font-extrabold tracking-tight sm:text-6xl">
@@ -101,7 +97,7 @@ export default async function PaginaInicio({
               </Link>
               <Link
                 href="/pendientes"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control border border-superficie/30 px-4 text-sm font-semibold text-superficie transition-colors hover:bg-superficie/10 focus-visible:outline-2 focus-visible:outline-foco"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control border-2 border-texto px-4 text-sm font-semibold text-texto transition-colors hover:bg-acento focus-visible:outline-2 focus-visible:outline-foco"
               >
                 <Icono nombre="bandeja" />
                 Pendientes
@@ -111,19 +107,19 @@ export default async function PaginaInicio({
         </section>
         <dl className="grid grid-cols-3 divide-x divide-borde-fuerte overflow-hidden border-y border-borde-fuerte bg-superficie text-texto">
           <div className="flex flex-col gap-1  p-4 sm:p-5">
-            <dt className="text-xs font-bold text-acento">Este mes</dt>
+            <dt className="text-xs font-bold text-texto-suave">Este mes</dt>
             <dd className="text-2xl font-extrabold sm:text-3xl">
               {carreras.length}
             </dd>
           </div>
           <div className="flex flex-col gap-1  p-4 sm:p-5">
-            <dt className="text-xs font-bold text-primario">Sin tu voto</dt>
+            <dt className="text-xs font-bold text-texto-suave">Sin tu voto</dt>
             <dd className="text-2xl font-extrabold sm:text-3xl">
               {carreras.filter((c) => !votos[c.id]?.[persona.usuario]).length}
             </dd>
           </div>
           <div className="flex flex-col gap-1 p-4 sm:p-5">
-            <dt className="text-xs font-bold text-acento">Novedades</dt>
+            <dt className="text-xs font-bold text-texto-suave">Novedades</dt>
             <dd className="text-2xl font-extrabold sm:text-3xl">
               {novedades.length}
             </dd>
