@@ -39,7 +39,7 @@ jobs:
 
   aplicar:
     name: Aplicar migraciones en produccion
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: produccion
     env:
