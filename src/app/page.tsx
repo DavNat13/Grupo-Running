@@ -3,6 +3,10 @@ import { Boton } from "@/components/ui/Boton";
 import { Calendario } from "@/components/calendario/Calendario";
 import { TarjetaCarrera } from "@/components/carreras/TarjetaCarrera";
 import { Cabecera } from "@/components/layout/Cabecera";
+import {
+  FiltroCosto,
+  type OpcionCosto,
+} from "@/components/calendario/FiltroCosto";
 import { EnlacePendientes } from "@/components/layout/EnlacePendientes";
 import { EstadoVacio } from "@/components/ui/EstadoVacio";
 import { Icono } from "@/components/icons/Icono";
@@ -20,7 +24,7 @@ import { listarPersonas } from "@/server/personas";
 import { exigirSesion } from "@/server/proteccion";
 import { votosDeCarreras } from "@/server/votos";
 
-type Parametros = Promise<{ mes?: string; dia?: string }>;
+type Parametros = Promise<{ mes?: string; dia?: string; costo?: string }>;
 
 export default async function PaginaInicio({
   searchParams,
@@ -28,7 +32,13 @@ export default async function PaginaInicio({
   searchParams: Parametros;
 }) {
   const persona = await exigirSesion();
-  const { mes: mesParam, dia: diaParam } = await searchParams;
+  const {
+    mes: mesParam,
+    dia: diaParam,
+    costo: costoParam,
+  } = await searchParams;
+  const costo: OpcionCosto =
+    costoParam === "gratis" || costoParam === "paga" ? costoParam : "todas";
 
   const hoy = new Date();
   const hoyIso = hoy.toISOString().slice(0, 10);
@@ -55,9 +65,16 @@ export default async function PaginaInicio({
     conteoPorDia[carrera.fecha] = (conteoPorDia[carrera.fecha] ?? 0) + 1;
   }
 
-  const visibles = diaSeleccionado
+  const delDia = diaSeleccionado
     ? carreras.filter((c) => c.fecha === diaSeleccionado)
     : carreras;
+  const conteosCosto: Record<OpcionCosto, number> = {
+    todas: carreras.length,
+    gratis: carreras.filter((c) => c.costo_tipo === "gratis").length,
+    paga: carreras.filter((c) => c.costo_tipo === "paga").length,
+  };
+  const visibles =
+    costo === "todas" ? delDia : delDia.filter((c) => c.costo_tipo === costo);
   const votos = await votosDeCarreras(carreras.map((c) => c.id));
 
   const conteoCiudades: Record<string, number> = Object.fromEntries(
@@ -157,6 +174,12 @@ export default async function PaginaInicio({
             ) : null}
           </div>
 
+          <FiltroCosto
+            actual={costo}
+            conteos={conteosCosto}
+            mes={prefijo}
+            dia={diaSeleccionado}
+          />
           {visibles.length === 0 ? (
             <EstadoVacio titulo="No hay carreras aprobadas para mostrar.">
               Las carreras aparecen aquí cuando el grupo las aprueba.
