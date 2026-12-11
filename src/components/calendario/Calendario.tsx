@@ -85,7 +85,7 @@ export function Calendario({ mes, conteoPorDia, diaSeleccionado, hoy }: Props) {
           const esHoy = celda.fecha === hoy;
           const seleccionado = celda.fecha === diaSeleccionado;
           const base = `flex min-h-12 flex-col items-center justify-center rounded-control text-sm max-sm:min-h-11 ${
-            esHoy ? "ring-2 ring-texto" : ""
+            esHoy ? "bg-acento text-acento-texto" : ""
           }`;
 
           if (cantidad === 0) {
@@ -104,7 +104,7 @@ export function Calendario({ mes, conteoPorDia, diaSeleccionado, hoy }: Props) {
                 aria-current={seleccionado ? "date" : undefined}
                 className={`${base} w-full font-semibold focus-visible:outline-2 focus-visible:outline-foco ${
                   seleccionado
-                    ? "bg-texto text-superficie"
+                    ? "bg-tinta text-tinta-texto"
                     : "bg-primario-suave text-texto hover:bg-primario"
                 }`}
               >

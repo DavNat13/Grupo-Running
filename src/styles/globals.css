@@ -12,6 +12,8 @@
   --color-superficie-alt: var(--gr-superficie-alt);
   --color-texto: var(--gr-texto);
   --color-texto-suave: var(--gr-texto-suave);
+  --color-tinta: var(--gr-tinta);
+  --color-tinta-texto: var(--gr-tinta-texto);
   --color-borde: var(--gr-borde);
   --color-borde-fuerte: var(--gr-borde-fuerte);
   --color-primario: var(--gr-primario);
