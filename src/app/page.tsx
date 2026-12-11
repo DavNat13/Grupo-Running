@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Boton } from "@/components/ui/Boton";
 import { Calendario } from "@/components/calendario/Calendario";
 import { TarjetaCarrera } from "@/components/carreras/TarjetaCarrera";
@@ -64,9 +65,28 @@ export default async function PaginaInicio({
         }
       />
       <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
-        <p className="text-sm text-texto-suave">
-          Hola, {persona.nombre}. Estas son las carreras aprobadas por el grupo.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-texto-suave">
+            Hola, {persona.nombre}. Estas son las carreras aprobadas por el
+            grupo.
+          </p>
+          <nav aria-label="Acciones" className="flex gap-2">
+            <Link
+              href="/nueva"
+              className="inline-flex min-h-11 items-center gap-1 rounded-control border border-borde bg-superficie px-3 text-sm font-semibold text-texto focus-visible:outline-2 focus-visible:outline-foco"
+            >
+              <Icono nombre="mas" />
+              Cargar carrera
+            </Link>
+            <Link
+              href="/pendientes"
+              className="inline-flex min-h-11 items-center gap-1 rounded-control border border-borde bg-superficie px-3 text-sm font-semibold text-texto focus-visible:outline-2 focus-visible:outline-foco"
+            >
+              <Icono nombre="bandeja" />
+              Pendientes
+            </Link>
+          </nav>
+        </div>
 
         <Calendario
           mes={mes}
