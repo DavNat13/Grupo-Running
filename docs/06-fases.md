@@ -4,6 +4,10 @@ Cada fase tiene un objetivo, tareas, agentes y skills, y un criterio de cierre. 
 
 Convención de tareas: `F<fase>-<número>`, por ejemplo `F2-03`.
 
+## Regla transversal: seguridad en cada fase
+
+Cada fase termina con una revisión de seguridad según `docs/10-infraestructura-seguridad.md`: inyección SQL, XSS, CSRF, exposición de claves, puertas traseras, datos expuestos, límites de intentos, DDoS y dependencias. El resultado queda en el PR de cierre de la fase y en la bitácora. Ninguna fase se cierra con un riesgo abierto sin registrar la aceptación de David.
+
 ## Fase 0: Base del repositorio
 
 Objetivo: proyecto que compila, se prueba y se valida en CI antes de escribir funciones.

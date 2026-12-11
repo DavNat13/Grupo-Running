@@ -39,6 +39,10 @@ Criterios de cierre: ...
 Lo que ya se intentó: ...
 ```
 
+## Seguridad en el ciclo
+
+En el paso 6 (revisión), code-reviewer y security-auditor revisan cada PR contra `docs/10-infraestructura-seguridad.md`. Un hallazgo de seguridad bloquea el merge hasta corregirse. Astra incluye la sección "Seguridad" en el traspaso de cada tarea.
+
 ## Escalamiento
 
 - Dos fallos seguidos del mismo test: se pasa a Sol con el error completo y el archivo involucrado. Sol usa root-cause-tracing antes de proponer cambios.
