@@ -50,7 +50,7 @@ export function VotosBotones({ carreraId, miVoto }: Props) {
               value={opcion.voto}
               aria-pressed={activo}
               data-activo={activo}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-borde bg-superficie px-4 text-sm font-semibold text-texto transition-colors hover:bg-superficie-alt focus-visible:outline-2 focus-visible:outline-foco ${opcion.colores}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-sm border-2 border-texto bg-superficie px-4 text-sm font-semibold text-texto transition-colors hover:bg-superficie-alt focus-visible:outline-2 focus-visible:outline-foco ${opcion.colores}`}
             >
               <Icono nombre={opcion.icono} />
               {ETIQUETA_VOTO[opcion.voto]}

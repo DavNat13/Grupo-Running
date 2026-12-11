@@ -49,6 +49,7 @@
   --shadow-media: var(--gr-sombra-media);
 
   --font-sans: var(--gr-fuente-sistema);
+  --font-display: var(--gr-fuente-titulo);
   --text-12: var(--gr-texto-12);
   --text-14: var(--gr-texto-14);
   --text-15: var(--gr-texto-15);
@@ -64,6 +65,15 @@
   --animate-subir: subir 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-aparecer: aparecer 0.35s ease-out both;
   --animate-pulso: pulso 1.8s ease-in-out infinite;
+}
+
+/* Títulos: fuente de carácter con ancho condensado. */
+h1,
+h2,
+h3 {
+  font-family: var(--gr-fuente-titulo);
+  font-stretch: 78%;
+  letter-spacing: -0.015em;
 }
 
 /* Fondo gris suave con textura de puntos muy sutil. */

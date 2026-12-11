@@ -21,9 +21,7 @@ type Parametros = Promise<{ id: string }>;
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-control bg-superficie-alt p-3">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-texto-suave">
-        {etiqueta}
-      </dt>
+      <dt className="text-xs font-semibold text-texto-suave">{etiqueta}</dt>
       <dd className="font-medium text-texto [overflow-wrap:anywhere]">
         {valor}
       </dd>

@@ -21,13 +21,13 @@
   --gr-acento: #ffe556;
   --gr-acento-texto: #303539;
   --gr-acento-suave: #fff8c4;
-  --gr-voy: #0f7a4a;
-  --gr-voy-fondo: #dff5e9;
-  --gr-no-voy: #b3261e;
-  --gr-no-voy-fondo: #fbe7e5;
-  --gr-tal-vez: #7a5200;
-  --gr-tal-vez-fondo: #fff1c2;
-  --gr-sin-votar: #5c656c;
+  --gr-voy: #303539;
+  --gr-voy-fondo: #00bcf0;
+  --gr-no-voy: #ffffff;
+  --gr-no-voy-fondo: #303539;
+  --gr-tal-vez: #303539;
+  --gr-tal-vez-fondo: #ffe556;
+  --gr-sin-votar: #303539;
   --gr-sin-votar-fondo: #eceff3;
   --gr-foco: #00bcf0;
   --gr-peligro: #b3261e;
@@ -42,21 +42,21 @@
   --gr-espacio-6: 24px;
 
   /* Radio */
-  --gr-radio-control: 10px;
-  --gr-radio-bloque: 16px;
-  --gr-radio-tarjeta: 18px;
+  --gr-radio-control: 6px;
+  --gr-radio-bloque: 8px;
+  --gr-radio-tarjeta: 6px;
   --gr-radio-pastilla: 9999px;
 
   /* Sombra: capas suaves con un toque del color de marca */
   --gr-sombra-suave:
     0 1px 2px rgb(48 53 57 / 0.06), 0 4px 12px rgb(48 53 57 / 0.06);
   --gr-sombra-media:
-    0 6px 16px rgb(48 53 57 / 0.1), 0 18px 36px rgb(0 188 240 / 0.12);
+    0 2px 0 rgb(48 53 57 / 0.9), 0 8px 18px rgb(48 53 57 / 0.1);
 
   /* Tipografía */
+  --gr-fuente-titulo: var(--font-archivo), "Arial Narrow", sans-serif;
   --gr-fuente-sistema:
-    var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto,
-    sans-serif;
+    var(--font-plex), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --gr-texto-12: 12px;
   --gr-texto-14: 14px;
   --gr-texto-15: 15px;

@@ -52,7 +52,7 @@ export default async function PaginaInicio({
   const visibles = diaSeleccionado
     ? carreras.filter((c) => c.fecha === diaSeleccionado)
     : carreras;
-  const votos = await votosDeCarreras(visibles.map((c) => c.id));
+  const votos = await votosDeCarreras(carreras.map((c) => c.id));
 
   return (
     <>
@@ -74,29 +74,61 @@ export default async function PaginaInicio({
         }
       />
       <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-texto-suave">
-            Hola, {persona.nombre}. Estas son las carreras aprobadas por el
-            grupo.
-          </p>
-          <nav aria-label="Acciones" className="flex gap-2">
-            <Link
-              href="/nueva"
-              className="inline-flex min-h-11 items-center gap-1 rounded-control border border-borde bg-superficie px-3 text-sm font-semibold text-texto focus-visible:outline-2 focus-visible:outline-foco"
-            >
-              <Icono nombre="mas" />
-              Cargar carrera
-            </Link>
-            <Link
-              href="/pendientes"
-              className="inline-flex min-h-11 items-center gap-1 rounded-control border border-borde bg-superficie px-3 text-sm font-semibold text-texto focus-visible:outline-2 focus-visible:outline-foco"
-            >
-              <Icono nombre="bandeja" />
-              Pendientes
-            </Link>
-          </nav>
-        </div>
-
+        <section className="relative overflow-hidden border-b-2 border-texto pb-5">
+          <div
+            className="absolute inset-y-0 right-0 w-1.5 bg-acento"
+            aria-hidden="true"
+          />
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-semibold text-acento">
+                Hola, {persona.nombre}
+              </p>
+              <h1 className="font-display text-4xl leading-[0.95] font-extrabold tracking-tight sm:text-6xl">
+                Carreras del grupo
+              </h1>
+              <p className="text-sm text-texto-suave">
+                Carreras aprobadas por el grupo, con tu asistencia.
+              </p>
+            </div>
+            <nav aria-label="Acciones" className="flex flex-wrap gap-2">
+              <Link
+                href="/nueva"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control bg-acento px-4 text-sm font-bold text-acento-texto shadow-suave transition-all duration-200 hover:-translate-y-px hover:shadow-media focus-visible:outline-2 focus-visible:outline-foco active:scale-95"
+              >
+                <Icono nombre="mas" />
+                Cargar carrera
+              </Link>
+              <Link
+                href="/pendientes"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control border border-superficie/30 px-4 text-sm font-semibold text-superficie transition-colors hover:bg-superficie/10 focus-visible:outline-2 focus-visible:outline-foco"
+              >
+                <Icono nombre="bandeja" />
+                Pendientes
+              </Link>
+            </nav>
+          </div>
+        </section>
+        <dl className="grid grid-cols-3 divide-x divide-borde-fuerte overflow-hidden border-y border-borde-fuerte bg-superficie text-texto">
+          <div className="flex flex-col gap-1  p-4 sm:p-5">
+            <dt className="text-xs font-bold text-acento">Este mes</dt>
+            <dd className="text-2xl font-extrabold sm:text-3xl">
+              {carreras.length}
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1  p-4 sm:p-5">
+            <dt className="text-xs font-bold text-primario">Sin tu voto</dt>
+            <dd className="text-2xl font-extrabold sm:text-3xl">
+              {carreras.filter((c) => !votos[c.id]?.[persona.usuario]).length}
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1 p-4 sm:p-5">
+            <dt className="text-xs font-bold text-acento">Novedades</dt>
+            <dd className="text-2xl font-extrabold sm:text-3xl">
+              {novedades.length}
+            </dd>
+          </div>
+        </dl>
         <Calendario
           mes={mes}
           conteoPorDia={conteoPorDia}
@@ -106,7 +138,7 @@ export default async function PaginaInicio({
 
         <section aria-labelledby="titulo-lista" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="titulo-lista" className="text-lg font-bold text-texto">
+            <h2 id="titulo-lista" className="text-lg font-extrabold text-texto">
               {diaSeleccionado ? "Carreras del día" : "Carreras del mes"}
             </h2>
             {diaSeleccionado ? (
