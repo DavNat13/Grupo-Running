@@ -3,6 +3,7 @@ import { Boton } from "@/components/ui/Boton";
 import { Calendario } from "@/components/calendario/Calendario";
 import { TarjetaCarrera } from "@/components/carreras/TarjetaCarrera";
 import { Cabecera } from "@/components/layout/Cabecera";
+import { EnlacePendientes } from "@/components/layout/EnlacePendientes";
 import { EstadoVacio } from "@/components/ui/EstadoVacio";
 import { Icono } from "@/components/icons/Icono";
 import { esFechaValida, mesDesdeTexto, textoMes } from "@/domain/calendario";
@@ -110,13 +111,7 @@ export default async function PaginaInicio({
                 <Icono nombre="mas" />
                 Cargar carrera
               </Link>
-              <Link
-                href="/pendientes"
-                className="inline-flex min-h-11 items-center gap-2 rounded-control border-2 border-texto px-4 text-sm font-semibold text-texto transition-colors hover:bg-acento focus-visible:outline-2 focus-visible:outline-foco"
-              >
-                <Icono nombre="bandeja" />
-                Pendientes
-              </Link>
+              <EnlacePendientes />
             </nav>
           </div>
         </section>

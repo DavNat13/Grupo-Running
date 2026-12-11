@@ -2,6 +2,7 @@
 
 import "server-only";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { esquemaCarrera } from "@/schemas/carrera";
 import { exigirSesion } from "@/server/proteccion";
 import {
@@ -23,6 +24,11 @@ function primerError(formData: FormData): string | null {
     : (resultado.error.issues[0]?.message ?? "Revisa los datos.");
 }
 
+// Vuelve a la lista de pendientes con un aviso que la página muestra al cargar.
+function volverAPendientes(aviso: "aprobada" | "rechazada" | "error"): never {
+  redirect(`/pendientes?aviso=${aviso}`);
+}
+
 // Crea una carrera pendiente con los datos del formulario. La persona sale de la sesión.
 export async function crearCarrera(
   _previo: EstadoFormulario,
@@ -39,6 +45,7 @@ export async function crearCarrera(
   if (!resultado.ok) return { error: resultado.error, exito: false };
 
   revalidatePath("/pendientes");
+  revalidatePath("/");
   return { error: null, exito: true };
 }
 
@@ -63,20 +70,26 @@ export async function editarCarrera(
   return { error: null, exito: true };
 }
 
-// Aprueba o rechaza una carrera pendiente. Solo personas con sesión válida.
+// Aprueba una carrera pendiente. Si falla, la página muestra el error en vez de quedar muda.
 export async function aprobarCarrera(formData: FormData): Promise<void> {
   await exigirSesion();
   const id = String(formData.get("id") ?? "");
-  if (!PATRON_UUID.test(id)) return;
-  await decidirCarrera(id, "aprobada");
+  if (!PATRON_UUID.test(id)) volverAPendientes("error");
+
+  const resultado = await decidirCarrera(id, "aprobada");
   revalidatePath("/pendientes");
   revalidatePath("/");
+  volverAPendientes(resultado.ok ? "aprobada" : "error");
 }
 
+// Rechaza una carrera pendiente con el mismo aviso visible que la aprobación.
 export async function rechazarCarrera(formData: FormData): Promise<void> {
   await exigirSesion();
   const id = String(formData.get("id") ?? "");
-  if (!PATRON_UUID.test(id)) return;
-  await decidirCarrera(id, "rechazada");
+  if (!PATRON_UUID.test(id)) volverAPendientes("error");
+
+  const resultado = await decidirCarrera(id, "rechazada");
   revalidatePath("/pendientes");
+  revalidatePath("/");
+  volverAPendientes(resultado.ok ? "rechazada" : "error");
 }

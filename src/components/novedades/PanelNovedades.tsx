@@ -21,6 +21,11 @@ function leerUltimaVista(): string | null {
     return null;
   }
 }
+function enlaceNovedad(novedad: Novedad): string {
+  if (novedad.estado === "pendiente") return "/pendientes";
+  return `/?mes=${novedad.fecha.slice(0, 7)}&dia=${novedad.fecha}`;
+}
+
 // Campana de novedades: resumen por ciudad y lista de lo que cambió desde la última apertura.
 export function PanelNovedades({
   novedades,
@@ -157,28 +162,33 @@ export function PanelNovedades({
                   referencia,
                 );
                 return (
-                  <li key={novedad.id} className="flex gap-3 px-4 py-3">
-                    <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-texto">
-                        <span className="[overflow-wrap:anywhere]">
-                          {novedad.nombre}
-                        </span>
-                        {esNuevaAhora ? (
-                          <span className="rounded-full bg-acento px-2 py-0.5 text-[11px] font-bold text-acento-texto">
-                            Nueva
+                  <li key={novedad.id}>
+                    <Link
+                      href={enlaceNovedad(novedad)}
+                      className="flex gap-3 px-4 py-3 transition-colors hover:bg-acento hover:text-acento-texto focus-visible:outline-2 focus-visible:outline-foco"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-texto">
+                          <span className="[overflow-wrap:anywhere]">
+                            {novedad.nombre}
                           </span>
-                        ) : null}
-                        {esSocialRun(novedad.nombre) ? (
-                          <span className="rounded-control bg-tinta px-2 py-0.5 text-[11px] font-bold text-tinta-texto">
-                            Social run
-                          </span>
-                        ) : null}
-                      </p>
-                      <p className="text-xs text-texto-suave">
-                        {textoEstado(novedad.estado)} ·{" "}
-                        {fechaCorta(novedad.fecha)}
-                      </p>
-                    </div>
+                          {esNuevaAhora ? (
+                            <span className="rounded-full bg-acento px-2 py-0.5 text-[11px] font-bold text-acento-texto">
+                              Nueva
+                            </span>
+                          ) : null}
+                          {esSocialRun(novedad.nombre) ? (
+                            <span className="rounded-control bg-tinta px-2 py-0.5 text-[11px] font-bold text-tinta-texto">
+                              Social run
+                            </span>
+                          ) : null}
+                        </p>
+                        <p className="text-xs text-texto-suave">
+                          {textoEstado(novedad.estado)} ·{" "}
+                          {fechaCorta(novedad.fecha)}
+                        </p>
+                      </div>
+                    </Link>
                   </li>
                 );
               })}
