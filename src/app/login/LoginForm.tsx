@@ -38,7 +38,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pendiente}
-        className="min-h-11 rounded-control bg-primario px-4 font-semibold text-primario-texto disabled:opacity-60"
+        className="min-h-11 rounded-control cursor-pointer bg-primario px-4 font-semibold text-primario-texto transition-colors duration-150 hover:bg-primario-fuerte active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pendiente ? "Entrando..." : "Entrar"}
       </button>

@@ -59,7 +59,7 @@ export function CargaAsistida() {
             type="button"
             onClick={proponer}
             disabled={pendiente || texto.trim().length === 0}
-            className="min-h-11 rounded-control border border-borde bg-superficie px-4 text-sm font-semibold text-texto disabled:opacity-60"
+            className="min-h-11 rounded-control border border-borde cursor-pointer bg-superficie px-4 text-sm font-semibold text-texto transition-colors duration-150 hover:bg-superficie-alt active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pendiente ? "Leyendo el texto..." : "Proponer datos"}
           </button>
