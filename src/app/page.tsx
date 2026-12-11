@@ -38,7 +38,11 @@ export default async function PaginaInicio({
     costo: costoParam,
   } = await searchParams;
   const costo: OpcionCosto =
-    costoParam === "gratis" || costoParam === "paga" ? costoParam : "todas";
+    costoParam === "gratis" ||
+    costoParam === "paga" ||
+    costoParam === "por_confirmar"
+      ? costoParam
+      : "todas";
 
   const hoy = new Date();
   const hoyIso = hoy.toISOString().slice(0, 10);
@@ -72,6 +76,8 @@ export default async function PaginaInicio({
     todas: carreras.length,
     gratis: carreras.filter((c) => c.costo_tipo === "gratis").length,
     paga: carreras.filter((c) => c.costo_tipo === "paga").length,
+    por_confirmar: carreras.filter((c) => c.costo_tipo === "por_confirmar")
+      .length,
   };
   const visibles =
     costo === "todas" ? delDia : delDia.filter((c) => c.costo_tipo === costo);

@@ -29,8 +29,8 @@ export const esquemaCarrera = z.object({
     .or(z.literal(""))
     .transform((valor) => (valor ? valor : null)),
   lugar: z.string().trim().min(3, "Indica el lugar.").max(200),
-  costo_tipo: z.enum(["gratis", "paga"], {
-    message: "Indica si es gratis o paga.",
+  costo_tipo: z.enum(["gratis", "paga", "por_confirmar"], {
+    message: "Indica si es gratis, paga o por confirmar.",
   }),
   monto: textoOpcional(40),
   link: textoOpcional(500).refine(

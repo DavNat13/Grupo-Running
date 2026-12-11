@@ -37,8 +37,11 @@ export const esquemaPropuesta = z.object({
 export type PropuestaCarrera = z.infer<typeof esquemaPropuesta>;
 
 // Solo se aceptan valores de costo conocidos; cualquier otro texto se descarta.
-export function costoPermitido(valor: string): "gratis" | "paga" | "" {
+export function costoPermitido(
+  valor: string,
+): "gratis" | "paga" | "por_confirmar" | "" {
   const normalizado = valor.toLowerCase();
   if (normalizado === "gratis" || normalizado === "paga") return normalizado;
+  if (normalizado === "por_confirmar") return "por_confirmar";
   return "";
 }

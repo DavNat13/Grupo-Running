@@ -1,11 +1,12 @@
 import Link from "next/link";
 
-export type OpcionCosto = "todas" | "gratis" | "paga";
+export type OpcionCosto = "todas" | "gratis" | "paga" | "por_confirmar";
 
 const ETIQUETAS: Record<OpcionCosto, string> = {
   todas: "Todas",
   gratis: "Gratis",
   paga: "Paga",
+  por_confirmar: "Por confirmar",
 };
 
 // Filtro por costo de la lista del mes. Mantiene el mes y el día elegidos en la URL.
