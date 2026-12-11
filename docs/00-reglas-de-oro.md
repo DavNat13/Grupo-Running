@@ -11,7 +11,11 @@ Estas reglas aplican a todo: código, interfaz, documentación, mensajes de comm
 5. **Nombres del dominio en español**: carrera, voto, pendiente, persona, sesión.
 6. **Librerías antes que código propio** para lo que ya resuelve una librería madura (fechas, validación, calendario).
 
-## Seguridad
+## Seguridad (prioridad máxima)
+
+La seguridad se revisa en cada tarea y en cada fase, antes de cerrarla, según `docs/10-infraestructura-seguridad.md`. Una tarea que introduce un riesgo no se cierra hasta corregirlo o registrar su aceptación explícita por David en la bitácora.
+
+0. **Revisión de seguridad obligatoria en cada PR**: inyección SQL, XSS, CSRF, exposición de claves, puertas traseras, datos expuestos, fuerza bruta, DDoS y cadena de suministro. El PR incluye una sección "Seguridad" con el resultado.
 
 7. **Ningún secreto en el cliente ni en el repositorio.** Claves solo en variables de entorno y en GitHub Secrets. El archivo `.env.example` no lleva valores reales.
 8. **RLS activado en todas las tablas**, sin políticas para el rol anónimo. El navegador nunca usa la clave de servicio.

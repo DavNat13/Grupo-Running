@@ -5,10 +5,11 @@ Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisió
 ## 2026-12-11
 
 - **F1-05 prueba de RLS:** `tests/db/politicas.test.ts` con `npm run test:db` y configuración propia en `vitest.db.config.ts`. Incluye un control positivo con la clave secreta (5 personas visibles); si falla, las pruebas de RLS no prueban nada. Las pruebas usan la URL de `.env.local`.
-- **Incidencia F1-05:** el host de `NEXT_PUBLIC_SUPABASE_URL` no resuelve en DNS (`ENOTFOUND`). El control falla por red o URL incorrecta, no por RLS. Pendiente confirmar la URL del proyecto en Supabase (Project Settings → API) o si el proyecto está pausado o eliminado.
+- **Incidencia F1-05:** el host de `NEXT_PUBLIC_SUPABASE_URL` no resuelve en DNS (`ENOTFOUND`). El control falla por red o URL incorrecta, no por RLS. Resuelto: el proyecto de Supabase estaba pausado y al reactivarse la URL resolvió. Tras aplicar las migraciones 0001 a 0005, las 8 pruebas de `test:db` pasan.
 - **Corrección de entorno:** `.env.local` tenía un BOM UTF-8 al inicio que impedía leer la primera variable. Se quitó sin cambiar valores.
 - **Excepción aprobada por David:** commits, PRs y merges sin pedir permiso en cada paso, dentro de las reglas del repositorio. La aplicación de migraciones en Supabase sigue siendo manual.
-
+- **F1-06 permisos de tabla:** la prueba de RLS mostró que `service_role` solo tenía TRUNCATE, REFERENCES y TRIGGER sobre las tablas, sin SELECT, INSERT, UPDATE ni DELETE. La migración `0005_permisos_service_role.sql` concede esos permisos a `service_role` y revoca cualquier permiso de `anon` y `authenticated`. Decisión: mínimo privilegio; el acceso del navegador pasa solo por el servidor.
+>
 ## 2026-12-03
 
 - **Modelos durante fase 1:** David indicó dejar de usar DeepSeek por falta de cuota y continuar solo con GPT. Desde F1-02 no se harán nuevos intentos con DeepSeek; Sol implementa y un agente GPT independiente revisa. Astra mantiene la orquestación y las verificaciones.
