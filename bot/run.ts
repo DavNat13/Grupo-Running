@@ -6,22 +6,38 @@ import {
   iniciarEjecucion,
 } from "./base-datos";
 import { FUENTES } from "./fuentes";
-import { idsDeEventos, parsearEvento } from "./extractores/corre-cl";
-import { leerPaginaPublica } from "./rastreo";
-import type { DatosCarrera } from "../src/schemas/carrera";
+import { PAUSA_MS, hoyIso, pausa } from "./comun";
 
-// Pausa entre peticiones: un segundo como mínimo, para no sobrecargar a ningún sitio.
-const PAUSA_MS = 1_100;
-
-function pausa(ms: number): Promise<void> {
-  return new Promise((resolver) => setTimeout(resolver, ms));
+// Ejecuta cada fuente por separado. Si una falla, las demás siguen y su error queda registrado.
+async function ejecutarFuente(
+  nombre: string,
+  descubrir: () => Promise<Parameters<typeof guardarPendientes>[0]>,
+  url: string,
+): Promise<boolean> {
+  const id = await iniciarEjecucion();
+  try {
+    const carreras = await descubrir();
+    const resultado = await guardarPendientes(carreras, url);
+    await cerrarEjecucion(id, {
+      fuentesOk: 1,
+      fuentesFallidas: 0,
+      nuevas: resultado.nuevas,
+    });
+    console.log(
+      `[${nombre}] leídas y de la región: ${carreras.length}, nuevas pendientes: ${resultado.nuevas}, ya existentes: ${resultado.existentes}.`,
+    );
+    return true;
+  } catch (error: unknown) {
+    await cerrarEjecucion(id, { fuentesOk: 0, fuentesFallidas: 1, nuevas: 0 });
+    const secretos = [
+      process.env.SUPABASE_SECRET_KEY ?? "",
+      process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+    ];
+    console.log(`[${nombre}] falló: ${redactar(error, secretos)}`);
+    return false;
+  }
 }
 
-function hoyIso(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-// Ejecuta el bot una vez: lee la portada de corre.cl, abre cada evento y guarda las carreras de la región como pendientes.
 async function ejecutar(): Promise<number> {
   const faltantes = variablesFaltantes(process.env);
   if (faltantes.length > 0) {
@@ -30,48 +46,20 @@ async function ejecutar(): Promise<number> {
     );
     return 1;
   }
-  const fuente = FUENTES[0];
-  if (!fuente) {
-    console.log("No hay fuentes activas.");
-    return 1;
-  }
 
-  const id = await iniciarEjecucion();
-  const portada = await leerPaginaPublica(fuente.url, [
-    new URL(fuente.url).hostname,
-  ]);
-  // Las demás fuentes de docs/12-bot-busqueda.md quedan fuera hasta validarse.
-  if (!portada.ok) {
-    await cerrarEjecucion(id, { fuentesOk: 0, fuentesFallidas: 1, nuevas: 0 });
-    console.log(`[${fuente.nombre}] portada omitida: ${portada.motivo}`);
-    return 1;
-  }
-
-  const hosts = [new URL(fuente.url).hostname];
-  const carreras: DatosCarrera[] = [];
-  let eventosLeidos = 0;
-  for (const eventoId of idsDeEventos(portada.html)) {
-    await pausa(PAUSA_MS);
-    const lectura = await leerPaginaPublica(
-      `https://corre.cl/evento/${eventoId}`,
-      hosts,
+  const hoy = hoyIso();
+  let correctas = 0;
+  for (const fuente of FUENTES) {
+    const ok = await ejecutarFuente(
+      fuente.nombre,
+      () => fuente.descubrir(hoy),
+      fuente.url,
     );
-    if (!lectura.ok) continue;
-    eventosLeidos += 1;
-    const carrera = parsearEvento(lectura.html, eventoId, hoyIso());
-    if (carrera) carreras.push(carrera);
+    if (ok) correctas += 1;
+    await pausa(PAUSA_MS);
   }
-
-  const resultado = await guardarPendientes(carreras, fuente.url);
-  await cerrarEjecucion(id, {
-    fuentesOk: 1,
-    fuentesFallidas: 0,
-    nuevas: resultado.nuevas,
-  });
-  console.log(
-    `[${fuente.nombre}] eventos leídos: ${eventosLeidos}, de la región y futuros: ${carreras.length}, nuevas pendientes: ${resultado.nuevas}, ya existentes: ${resultado.existentes}.`,
-  );
-  return 0;
+  // El bot solo falla si ninguna fuente sirvió.
+  return correctas > 0 ? 0 : 1;
 }
 
 ejecutar()
