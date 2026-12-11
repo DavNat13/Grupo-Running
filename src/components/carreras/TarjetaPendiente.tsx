@@ -103,9 +103,7 @@ export function TarjetaPendiente({ carrera }: { carrera: Carrera }) {
             {carrera.nombre}
           </h2>
           {carrera.edicion ? (
-            <p className="text-sm text-texto-suave">
-              Edición {carrera.edicion}
-            </p>
+            <p className="text-sm text-texto-suave">{carrera.edicion}</p>
           ) : null}
         </header>
 

@@ -86,9 +86,7 @@ export default async function PaginaDetallePendiente({
             {carrera.nombre}
           </h1>
           {carrera.edicion ? (
-            <p className="text-sm text-texto-suave">
-              Edición {carrera.edicion}
-            </p>
+            <p className="text-sm text-texto-suave">{carrera.edicion}</p>
           ) : null}
         </header>
 

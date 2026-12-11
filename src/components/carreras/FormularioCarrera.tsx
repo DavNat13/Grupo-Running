@@ -222,7 +222,7 @@ export function FormularioCarrera({
         <button
           type="submit"
           disabled={pendiente}
-          className="min-h-11 w-full rounded-control bg-primario px-4 font-semibold text-primario-texto disabled:opacity-60 sm:w-auto"
+          className="min-h-11 w-full rounded-control cursor-pointer bg-primario px-4 font-semibold text-primario-texto transition-colors duration-150 hover:bg-primario-fuerte active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {pendiente ? "Guardando..." : textoBoton}
         </button>
