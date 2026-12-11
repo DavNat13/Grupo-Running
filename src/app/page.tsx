@@ -7,7 +7,12 @@ import { EstadoVacio } from "@/components/ui/EstadoVacio";
 import { Icono } from "@/components/icons/Icono";
 import { esFechaValida, mesDesdeTexto, textoMes } from "@/domain/calendario";
 import { cerrarSesion } from "@/server/acceso";
-import { carrerasAprobadas, novedadesDesde } from "@/server/carreras";
+import {
+  carrerasAprobadas,
+  lugaresFuturos,
+  novedadesDesde,
+} from "@/server/carreras";
+import { CIUDADES, ciudadDe } from "@/domain/novedades";
 import { PanelNovedades } from "@/components/novedades/PanelNovedades";
 import { DIAS_NOVEDADES } from "@/domain/novedades";
 import { listarPersonas } from "@/server/personas";
@@ -54,12 +59,22 @@ export default async function PaginaInicio({
     : carreras;
   const votos = await votosDeCarreras(carreras.map((c) => c.id));
 
+  const conteoCiudades: Record<string, number> = Object.fromEntries(
+    CIUDADES.map((c) => [c, 0]),
+  );
+  for (const { lugar } of await lugaresFuturos(hoyIso)) {
+    const ciudad = ciudadDe(lugar);
+    if (ciudad) conteoCiudades[ciudad] = (conteoCiudades[ciudad] ?? 0) + 1;
+  }
   return (
     <>
       <Cabecera
         acciones={
           <>
-            <PanelNovedades novedades={novedades} />
+            <PanelNovedades
+              novedades={novedades}
+              conteoCiudades={conteoCiudades}
+            />
             <form action={cerrarSesion}>
               <Boton
                 type="submit"

@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  ciudadDe,
-  coincideCiudades,
-  esSocialRun,
-} from "../../src/domain/novedades";
+import { ciudadDe, esSocialRun } from "../../src/domain/novedades";
 
 describe("ciudades de las novedades", () => {
   it("reconoce la ciudad de un lugar", () => {
@@ -14,15 +10,6 @@ describe("ciudades de las novedades", () => {
 
   it("devuelve null si el lugar no es de la zona", () => {
     expect(ciudadDe("Copiapó Volcán Ojos del Salado")).toBeNull();
-  });
-
-  it("muestra todo cuando no hay ciudades elegidas", () => {
-    expect(coincideCiudades("Osorno", [])).toBe(true);
-  });
-
-  it("filtra por las ciudades elegidas", () => {
-    expect(coincideCiudades("Puerto Montt", ["Puerto Montt"])).toBe(true);
-    expect(coincideCiudades("Osorno", ["Puerto Montt"])).toBe(false);
   });
 });
 

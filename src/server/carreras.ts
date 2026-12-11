@@ -58,3 +58,38 @@ export async function carreraAprobadaPorId(
   }
   return (data as Carrera | null) ?? null;
 }
+
+// Lugares de las carreras aprobadas desde una fecha, para contar por ciudad.
+export async function lugaresFuturos(
+  desdeIso: string,
+): Promise<{ lugar: string }[]> {
+  const { data, error } = await clienteServidor()
+    .from("carreras")
+    .select("lugar")
+    .eq("estado", "aprobada")
+    .gte("fecha", desdeIso)
+    .limit(2000);
+  if (error !== null) {
+    throw new Error("No se pudieron contar las carreras.");
+  }
+  return (data ?? []) as { lugar: string }[];
+}
+
+// Carreras aprobadas y futuras de una ciudad. La ciudad llega ya validada contra la lista fija.
+export async function carrerasDeCiudad(
+  ciudad: string,
+  desdeIso: string,
+): Promise<Carrera[]> {
+  const { data, error } = await clienteServidor()
+    .from("carreras")
+    .select(COLUMNAS)
+    .eq("estado", "aprobada")
+    .gte("fecha", desdeIso)
+    .ilike("lugar", `%${ciudad}%`)
+    .order("fecha", { ascending: true })
+    .limit(200);
+  if (error !== null) {
+    throw new Error("No se pudieron leer las carreras de la ciudad.");
+  }
+  return (data ?? []) as Carrera[];
+}
