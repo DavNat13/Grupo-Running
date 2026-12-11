@@ -1,6 +1,7 @@
 name: Migraciones de Supabase
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "supabase/migrations/**"
@@ -53,4 +54,4 @@ jobs:
       - name: Enlazar proyecto
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Aplicar migraciones pendientes
-        run: supabase db push --remote
+        run: supabase db push --remote --yes
