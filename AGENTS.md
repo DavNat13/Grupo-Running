@@ -48,6 +48,18 @@ Resumen. El detalle está en `docs/00-reglas-de-oro.md`:
 
 Si un comando no existe todavía, la tarea que lo crea va antes en la fase.
 
+## Seguridad primero
+
+La seguridad es prioridad máxima en todas las fases. Antes de cerrar cualquier tarea, revisa `docs/10-infraestructura-seguridad.md` y confirma en el PR, en una sección "Seguridad", que no hay:
+- inyección SQL (solo consultas parametrizadas, nunca concatenación),
+- XSS (nada de `dangerouslySetInnerHTML` ni HTML armado con datos),
+- CSRF (acciones del servidor con verificación de origen),
+- claves o secretos en código, logs o commits,
+- puertas traseras o rutas de depuración,
+- datos expuestos (RLS activo, columnas mínimas),
+- ausencia de límites en acciones sensibles (fuerza bruta, DDoS),
+- dependencias nuevas sin revisar (`npm audit`).
+
 ## Antes de cerrar una tarea
 
 1. Lint, tipos y pruebas pasan localmente.
