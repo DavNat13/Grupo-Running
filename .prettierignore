@@ -12,3 +12,6 @@ next-env.d.ts
 package-lock.json
 *.tsbuildinfo
 opencode.json
+
+# Configuracion local de la herramienta, no es codigo del proyecto.
+.claude/

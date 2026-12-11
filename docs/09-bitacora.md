@@ -2,6 +2,13 @@
 
 Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisión y motivo. Las entradas nuevas van arriba.
 
+## 2026-12-11
+
+- **F1-05 prueba de RLS:** `tests/db/politicas.test.ts` con `npm run test:db` y configuración propia en `vitest.db.config.ts`. Incluye un control positivo con la clave secreta (5 personas visibles); si falla, las pruebas de RLS no prueban nada. Las pruebas usan la URL de `.env.local`.
+- **Incidencia F1-05:** el host de `NEXT_PUBLIC_SUPABASE_URL` no resuelve en DNS (`ENOTFOUND`). El control falla por red o URL incorrecta, no por RLS. Pendiente confirmar la URL del proyecto en Supabase (Project Settings → API) o si el proyecto está pausado o eliminado.
+- **Corrección de entorno:** `.env.local` tenía un BOM UTF-8 al inicio que impedía leer la primera variable. Se quitó sin cambiar valores.
+- **Excepción aprobada por David:** commits, PRs y merges sin pedir permiso en cada paso, dentro de las reglas del repositorio. La aplicación de migraciones en Supabase sigue siendo manual.
+
 ## 2026-12-03
 
 - **Modelos durante fase 1:** David indicó dejar de usar DeepSeek por falta de cuota y continuar solo con GPT. Desde F1-02 no se harán nuevos intentos con DeepSeek; Sol implementa y un agente GPT independiente revisa. Astra mantiene la orquestación y las verificaciones.
