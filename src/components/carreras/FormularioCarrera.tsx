@@ -26,6 +26,7 @@ type Props = {
   id?: string;
   textoBoton: string;
   mensajeExito: string;
+  origen?: "manual" | "texto";
 };
 
 const CLASE_CAMPO =
@@ -57,6 +58,7 @@ export function FormularioCarrera({
   id,
   textoBoton,
   mensajeExito,
+  origen = "manual",
 }: Props) {
   const [estado, enviar, pendiente] = useActionState(accion, {
     error: null,
@@ -66,6 +68,7 @@ export function FormularioCarrera({
   return (
     <form action={enviar} className="grid gap-4 sm:grid-cols-2">
       {id ? <input type="hidden" name="id" value={id} /> : null}
+      <input type="hidden" name="origen" value={origen} />
 
       <div className="sm:col-span-2">
         <Campo nombre="nombre" etiqueta="Nombre de la carrera">

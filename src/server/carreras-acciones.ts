@@ -33,11 +33,9 @@ export async function crearCarrera(
   if (error) return { error, exito: false };
 
   const datos = esquemaCarrera.parse(Object.fromEntries(formData));
-  const resultado = await crearCarreraPendiente(
-    datos,
-    persona.usuario,
-    "manual",
-  );
+  // El origen lo decide el servidor: solo "texto" si el formulario vino de una propuesta.
+  const origen = formData.get("origen") === "texto" ? "texto" : "manual";
+  const resultado = await crearCarreraPendiente(datos, persona.usuario, origen);
   if (!resultado.ok) return { error: resultado.error, exito: false };
 
   revalidatePath("/pendientes");
