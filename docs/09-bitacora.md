@@ -2,6 +2,10 @@
 
 Registro de decisiones y cambios importantes. Cada entrada tiene fecha, decisión y motivo. Las entradas nuevas van arriba.
 
+## 2026-12-11
+
+- **F1-06 permisos de tabla:** la prueba de RLS mostró que `service_role` solo tenía TRUNCATE, REFERENCES y TRIGGER sobre las tablas, sin SELECT, INSERT, UPDATE ni DELETE. La migración `0005_permisos_service_role.sql` concede esos permisos a `service_role` y revoca cualquier permiso de `anon` y `authenticated`. Decisión: mínimo privilegio; el acceso del navegador pasa solo por el servidor.
+
 ## 2026-12-03
 
 - **Modelos durante fase 1:** David indicó dejar de usar DeepSeek por falta de cuota y continuar solo con GPT. Desde F1-02 no se harán nuevos intentos con DeepSeek; Sol implementa y un agente GPT independiente revisa. Astra mantiene la orquestación y las verificaciones.
