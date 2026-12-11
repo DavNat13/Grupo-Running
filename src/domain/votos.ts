@@ -14,3 +14,18 @@ export const ETIQUETA_SIN_VOTO = "Sin votar";
 export function inicial(nombre: string): string {
   return nombre.trim().charAt(0).toUpperCase();
 }
+
+export type FilaVoto = { carrera_id: string; usuario: string; voto: string };
+
+// Agrupa las filas de la base por carrera y por persona: { carrera: { persona: voto } }.
+export function agruparVotos(
+  filas: FilaVoto[],
+): Record<string, Record<string, VotoTexto>> {
+  const resultado: Record<string, Record<string, VotoTexto>> = {};
+  for (const fila of filas) {
+    const porPersona = resultado[fila.carrera_id] ?? {};
+    porPersona[fila.usuario] = fila.voto as VotoTexto;
+    resultado[fila.carrera_id] = porPersona;
+  }
+  return resultado;
+}
